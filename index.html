@@ -20,7 +20,7 @@
   --tx: #0f172a;
   --tx-sec: #334155;
   --mut: #64748b;
-  --ln: #e2e8f0;o
+  --ln: #e2e8f0;
   
   --primary: #10b981;
   --primary-hover: #059669;
@@ -485,74 +485,6 @@ tr:hover td { background: var(--card-sub); }
   }
 }
 
-/* CAMERA HUD STYLES */
-.camera-hud-container {
-  position: relative; width: 100%; height: 520px; background: #000000;
-  border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow-lg);
-  display: flex; flex-direction: column;
-}
-.camera-video-wrap {
-  position: relative; flex: 1; width: 100%; overflow: hidden;
-  display: flex; align-items: center; justify-content: center;
-}
-#hudVideo { width: 100%; height: 100%; object-fit: cover; }
-#hudCanvas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
-.hud-reticle-overlay {
-  position: absolute; inset: 0; pointer-events: none;
-  display: flex; flex-direction: column; align-items: center; justify-content: center;
-}
-.hud-reticle-box {
-  width: 220px; height: 140px; border: 2px dashed #22c55e; border-radius: 12px;
-  position: relative; box-shadow: 0 0 16px rgba(34, 197, 94, 0.4);
-  animation: hudPulse 2s infinite ease-in-out;
-}
-@keyframes hudPulse {
-  0%, 100% { border-color: #22c55e; box-shadow: 0 0 12px rgba(34, 197, 94, 0.4); }
-  50% { border-color: #4ade80; box-shadow: 0 0 24px rgba(74, 222, 128, 0.7); }
-}
-.hud-reticle-box::before, .hud-reticle-box::after {
-  content: ''; position: absolute; width: 14px; height: 14px; border: 3px solid #22c55e;
-}
-.hud-reticle-box::before { top: -2px; left: -2px; border-right: 0; border-bottom: 0; }
-.hud-reticle-box::after { bottom: -2px; right: -2px; border-left: 0; border-top: 0; }
-
-.hud-top-bar {
-  position: absolute; top: 10px; left: 10px; right: 10px;
-  display: flex; justify-content: space-between; align-items: center; z-index: 10;
-}
-.hud-pill {
-  background: rgba(0, 0, 0, 0.85); color: #fff; padding: 5px 10px;
-  border-radius: 20px; font-size: 11.5px; font-weight: 700;
-  display: inline-flex; align-items: center; gap: 6px;
-  border: 1px solid rgba(255,255,255,0.15); backdrop-filter: blur(4px);
-}
-.hud-animal-card {
-  position: absolute; bottom: 12px; left: 10px; right: 10px;
-  background: rgba(0, 0, 0, 0.92); border: 1px solid rgba(34, 197, 94, 0.5);
-  border-radius: 14px; padding: 10px 12px; color: #fff;
-  backdrop-filter: blur(6px); z-index: 10; box-shadow: 0 8px 24px rgba(0,0,0,0.6);
-}
-.hud-actions-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-top: 8px; }
-.hud-action-btn {
-  display: flex; flex-direction: column; align-items: center; justify-content: center;
-  gap: 2px; padding: 7px 4px; background: rgba(255,255,255,0.08);
-  border: 1px solid rgba(255,255,255,0.15); border-radius: 10px; color: #fff;
-  font-size: 10.5px; font-weight: 700; cursor: pointer; transition: all 0.15s;
-}
-.hud-action-btn:hover, .hud-action-btn:active { background: var(--primary); border-color: var(--primary); transform: translateY(-1px); }
-.hud-action-btn .btn-icon { font-size: 16px; background: transparent; border: 0; width: auto; height: auto; }
-
-.hud-confirm-card {
-  position: absolute; top: 60px; left: 12px; right: 12px;
-  background: rgba(0, 0, 0, 0.95); border: 2px solid #22c55e; border-radius: 14px;
-  padding: 14px; box-shadow: 0 10px 30px rgba(0,0,0,0.8), 0 0 20px rgba(34, 197, 94, 0.35);
-  z-index: 25; backdrop-filter: blur(8px); animation: hudFadeDown 0.25s ease-out;
-}
-@keyframes hudFadeDown {
-  from { opacity: 0; transform: translateY(-12px); }
-  to { opacity: 1; transform: translateY(0); }
-}
-
 .animal-hub-actions-grid {
   display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin: 12px 0;
 }
@@ -633,311 +565,6 @@ tr:hover td { background: var(--card-sub); }
 .action-top-btn-main:hover { transform: translateY(-2px); box-shadow: 0 6px 16px rgba(16, 185, 129, 0.40); }
 
 
-/* ==========================================================================
-   2D ÇİFTLİK VE MİMARİ CAD YERLEŞİM TASARIM SİSTEMİ (v4.0)
-   ========================================================================== */
-.cad-farm-container {
-  display: flex;
-  flex-direction: column;
-  background: #08101e;
-  border: 1px solid #1e293b;
-  border-radius: var(--radius);
-  overflow: hidden;
-  box-shadow: 0 12px 36px rgba(0,0,0,0.40);
-  margin-bottom: 20px;
-  position: relative;
-  user-select: none;
-}
-.cad-farm-container.theme-light {
-  background: #f8fafc;
-  border-color: #cbd5e1;
-  box-shadow: 0 6px 20px rgba(0,0,0,0.08);
-}
-.cad-toolbar {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 10px 14px;
-  background: #0f172a;
-  border-bottom: 1px solid #1e293b;
-  color: #f1f5f9;
-  flex-wrap: wrap;
-  gap: 8px;
-  z-index: 10;
-}
-.cad-farm-container.theme-light .cad-toolbar {
-  background: #ffffff;
-  border-color: #e2e8f0;
-  color: #0f172a;
-}
-.cad-tool-group {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  flex-wrap: wrap;
-}
-.cad-btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  padding: 6px 11px;
-  border-radius: 6px;
-  font-size: 12px;
-  font-weight: 600;
-  background: #1e293b;
-  color: #e2e8f0;
-  border: 1px solid #334155;
-  cursor: pointer;
-  transition: all 0.15s ease;
-  white-space: nowrap;
-}
-.cad-btn:hover {
-  background: #334155;
-  color: #ffffff;
-  border-color: #0ea5e9;
-}
-.cad-btn.active {
-  background: #0284c7;
-  color: #ffffff;
-  border-color: #38bdf8;
-}
-.cad-farm-container.theme-light .cad-btn {
-  background: #f1f5f9;
-  color: #334155;
-  border-color: #cbd5e1;
-}
-.cad-farm-container.theme-light .cad-btn:hover {
-  background: #e2e8f0;
-  color: #0f172a;
-}
-.cad-farm-container.theme-light .cad-btn.active {
-  background: #0284c7;
-  color: #ffffff;
-}
-
-/* CAD STATS BAR */
-.cad-stats-strip {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
-  gap: 8px;
-  padding: 8px 14px;
-  background: #0b1329;
-  border-bottom: 1px solid #1e293b;
-  font-size: 11.5px;
-  color: #94a3b8;
-}
-.cad-farm-container.theme-light .cad-stats-strip {
-  background: #f1f5f9;
-  border-color: #e2e8f0;
-  color: #475569;
-}
-.cad-stat-box {
-  display: flex;
-  flex-direction: column;
-}
-.cad-stat-val {
-  font-weight: 800;
-  font-size: 14px;
-  color: #38bdf8;
-}
-.cad-farm-container.theme-light .cad-stat-val {
-  color: #0284c7;
-}
-
-/* CAD VIEWPORT & CANVAS */
-.cad-viewport {
-  position: relative;
-  width: 100%;
-  height: 640px;
-  overflow: auto;
-  cursor: default;
-  background: #070e1c;
-}
-.cad-canvas {
-  position: relative;
-  width: 1600px;
-  height: 1000px;
-  background-color: #0a1124;
-  background-image: 
-    linear-gradient(rgba(14, 165, 233, 0.08) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(14, 165, 233, 0.08) 1px, transparent 1px),
-    linear-gradient(rgba(14, 165, 233, 0.22) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(14, 165, 233, 0.22) 1px, transparent 1px);
-  background-size: 20px 20px, 20px 20px, 100px 100px, 100px 100px;
-  background-position: 0 0;
-  transform-origin: 0 0;
-}
-.cad-farm-container.theme-light .cad-canvas {
-  background-color: #ffffff;
-  background-image: 
-    linear-gradient(rgba(100, 116, 139, 0.09) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(100, 116, 139, 0.09) 1px, transparent 1px),
-    linear-gradient(rgba(100, 116, 139, 0.20) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(100, 116, 139, 0.20) 1px, transparent 1px);
-}
-
-/* PADDOCK CAD ELEMENT */
-.cad-paddock {
-  position: absolute;
-  border: 2px solid #0ea5e9;
-  background: rgba(15, 23, 42, 0.90);
-  backdrop-filter: blur(4px);
-  border-radius: 6px;
-  display: flex;
-  flex-direction: column;
-  box-shadow: 0 6px 18px rgba(0,0,0,0.45);
-  box-sizing: border-box;
-  touch-action: none;
-  cursor: grab;
-  transition: box-shadow 0.15s, border-color 0.15s;
-}
-.cad-paddock:active {
-  cursor: grabbing;
-}
-.cad-paddock.selected {
-  border-color: #38bdf8 !important;
-  box-shadow: 0 0 0 2px #38bdf8, 0 8px 26px rgba(14, 165, 233, 0.50);
-  z-index: 20;
-}
-.cad-paddock.type-besi {
-  border-color: #3b82f6;
-  background: rgba(30, 58, 138, 0.32);
-}
-.cad-paddock.type-mera {
-  border-color: #10b981;
-  background: rgba(6, 78, 59, 0.32);
-}
-.cad-paddock.type-dogum {
-  border-color: #f59e0b;
-  background: rgba(120, 53, 15, 0.32);
-}
-.cad-paddock.type-revir {
-  border-color: #ef4444;
-  background: rgba(127, 29, 29, 0.32);
-}
-
-.cad-farm-container.theme-light .cad-paddock {
-  background: rgba(255, 255, 255, 0.95);
-  box-shadow: 0 4px 12px rgba(0,0,0,0.12);
-}
-.cad-farm-container.theme-light .cad-paddock.type-besi {
-  border-color: #2563eb;
-  background: #eff6ff;
-}
-.cad-farm-container.theme-light .cad-paddock.type-mera {
-  border-color: #059669;
-  background: #ecfdf5;
-}
-.cad-farm-container.theme-light .cad-paddock.type-dogum {
-  border-color: #d97706;
-  background: #fffbeb;
-}
-.cad-farm-container.theme-light .cad-paddock.type-revir {
-  border-color: #dc2626;
-  background: #fef2f2;
-}
-
-.cad-paddock-inner-wall {
-  position: absolute;
-  top: 3px; left: 3px; right: 3px; bottom: 3px;
-  border: 1px dashed rgba(255,255,255,0.18);
-  pointer-events: none;
-  border-radius: 4px;
-}
-.cad-farm-container.theme-light .cad-paddock-inner-wall {
-  border-color: rgba(0,0,0,0.12);
-}
-
-.cad-paddock-hdr {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 5px 8px;
-  background: rgba(15, 23, 42, 0.75);
-  border-bottom: 1px solid rgba(255,255,255,0.10);
-  border-radius: 4px 4px 0 0;
-  font-size: 11px;
-  font-weight: 700;
-  color: #f8fafc;
-  cursor: move;
-}
-.cad-farm-container.theme-light .cad-paddock-hdr {
-  background: rgba(241, 245, 249, 0.85);
-  border-color: rgba(0,0,0,0.08);
-  color: #0f172a;
-}
-.cad-paddock-body {
-  padding: 6px 8px;
-  flex: 1;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  font-size: 11px;
-  color: #e2e8f0;
-  overflow: hidden;
-}
-.cad-farm-container.theme-light .cad-paddock-body {
-  color: #1e293b;
-}
-
-/* CAD DIMENSION ANNOTATIONS */
-.cad-dim-badge {
-  font-family: monospace;
-  font-size: 10px;
-  background: rgba(0,0,0,0.60);
-  padding: 2px 5px;
-  border-radius: 3px;
-  color: #38bdf8;
-  border: 1px solid rgba(56, 189, 248, 0.35);
-  display: inline-block;
-}
-.cad-farm-container.theme-light .cad-dim-badge {
-  background: #e0f2fe;
-  color: #0369a1;
-  border-color: #bae6fd;
-}
-
-.cad-paddock-dim-top {
-  position: absolute;
-  top: -18px;
-  left: 0;
-  width: 100%;
-  text-align: center;
-  font-size: 9.5px;
-  font-family: monospace;
-  color: #38bdf8;
-  pointer-events: none;
-}
-.cad-paddock-dim-left {
-  position: absolute;
-  top: 50%;
-  left: -48px;
-  transform: translateY(-50%) rotate(-90deg);
-  font-size: 9.5px;
-  font-family: monospace;
-  color: #38bdf8;
-  pointer-events: none;
-}
-
-/* RESIZE HANDLES */
-.cad-resize-handle {
-  position: absolute;
-  width: 9px;
-  height: 9px;
-  background: #38bdf8;
-  border: 1px solid #ffffff;
-  border-radius: 2px;
-  z-index: 25;
-}
-.cad-handle-nw { top: -4px; left: -4px; cursor: nwse-resize; }
-.cad-handle-ne { top: -4px; right: -4px; cursor: nesw-resize; }
-.cad-handle-sw { bottom: -4px; left: -4px; cursor: nesw-resize; }
-.cad-handle-se { bottom: -4px; right: -4px; cursor: nwse-resize; }
-.cad-handle-n  { top: -4px; left: calc(50% - 4px); cursor: ns-resize; }
-.cad-handle-s  { bottom: -4px; left: calc(50% - 4px); cursor: ns-resize; }
-.cad-handle-w  { top: calc(50% - 4px); left: -4px; cursor: ew-resize; }
-.cad-handle-e  { top: calc(50% - 4px); right: -4px; cursor: ew-resize; }
-
 /* MULTI-RATION STYLING */
 .ration-tab-bar {
   display: flex;
@@ -972,12 +599,83 @@ tr:hover td { background: var(--card-sub); }
   border-color: var(--primary);
 }
 
+/* ==========================================================================
+   v4 GÖRÜNÜM YENİLEMESİ — daha sakin, okunaklı ve mobil öncelikli
+   ========================================================================== */
+:root { --radius: 18px; }
+html, body { font-family: Inter, "SF Pro Text", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; letter-spacing: -0.005em; }
+.app-header { background: linear-gradient(135deg, #064e3b 0%, #047857 55%, #10b981 100%); border-bottom: 0; color: #fff; }
+.app-header .brand-pill { background: rgba(255,255,255,0.14); color: #fff; border-color: rgba(255,255,255,0.25); }
+.app-header .btn-icon { background: rgba(255,255,255,0.14); border-color: rgba(255,255,255,0.25); color: #fff; }
+.app-header .btn-secondary { background: rgba(255,255,255,0.14); border-color: rgba(255,255,255,0.25); color: #fff; }
+.app-header .btn-primary { background: #fff; color: #065f46; border-color: #fff; }
+.app-header #activeScreenBadge { background: rgba(255,255,255,0.92); color: #065f46; }
+[data-theme="dark"] .app-header { background: linear-gradient(135deg, #022c22 0%, #064e3b 60%, #065f46 100%); }
+.card { border-radius: var(--radius); border: 1px solid var(--ln); box-shadow: var(--shadow); }
+.card-title { font-weight: 800; letter-spacing: -0.01em; }
+.bottom-nav { backdrop-filter: saturate(160%) blur(14px); -webkit-backdrop-filter: saturate(160%) blur(14px); background: color-mix(in srgb, var(--card) 88%, transparent); }
+.bnav-item.active { position: relative; }
+.bnav-item.active::before { content: ""; position: absolute; top: 0; left: 30%; right: 30%; height: 3px; border-radius: 0 0 4px 4px; background: var(--primary); }
+input, select, textarea { border-radius: 10px; }
+input:focus, select:focus, textarea:focus { outline: 2px solid color-mix(in srgb, var(--primary) 45%, transparent); outline-offset: 1px; }
+
+/* YENİ MODÜLLER */
+.v4-kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; }
+.v4-kpi { background: var(--card-sub); border: 1px solid var(--ln); border-radius: 14px; padding: 12px 14px; }
+.v4-kpi .l { font-size: 11px; font-weight: 700; color: var(--mut); text-transform: uppercase; letter-spacing: .4px; }
+.v4-kpi .v { font-size: 20px; font-weight: 800; margin-top: 2px; font-variant-numeric: tabular-nums; }
+.v4-kpi .s { font-size: 11.5px; color: var(--tx-sec); margin-top: 2px; }
+.v4-hero { border-radius: 20px; padding: 18px; color: #fff; background: linear-gradient(135deg, #0f172a, #1e3a5f 60%, #0e7490); box-shadow: var(--shadow-md); margin-bottom: 14px; }
+.v4-hero .big { font-size: 32px; font-weight: 900; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+.v4-hero .row { display: flex; gap: 18px; flex-wrap: wrap; margin-top: 10px; font-size: 13px; opacity: .95; }
+.v4-row { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 9px 0; border-bottom: 1px solid var(--ln); }
+.v4-row:last-child { border-bottom: 0; }
+.v4-row .n { font-weight: 700; }
+.v4-row .m { font-size: 11.5px; color: var(--mut); }
+.v4-amt { font-weight: 800; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.v4-note { font-size: 12.5px; color: var(--tx-sec); background: var(--card-sub); border: 1px dashed var(--ln); border-radius: 12px; padding: 12px; line-height: 1.55; }
+.v4-brief { border: 1px solid var(--ln); border-left: 5px solid var(--b); border-radius: 14px; padding: 13px 14px; margin: 10px 0; background: var(--card); }
+.v4-brief.p-yuksek { border-left-color: var(--r); }
+.v4-brief.p-orta { border-left-color: var(--amber); }
+.v4-brief.p-firsat { border-left-color: var(--g); }
+.v4-brief h4 { margin: 0 0 4px; font-size: 14.5px; display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.v4-brief p { margin: 4px 0; font-size: 13px; color: var(--tx-sec); line-height: 1.55; }
+.v4-brief ul { margin: 6px 0 0; padding-left: 18px; font-size: 12.5px; }
+.v4-ai-out { font-size: 13.5px; line-height: 1.65; }
+.v4-ai-out h2, .v4-ai-out h3 { font-size: 15px; margin: 14px 0 6px; }
+.v4-ai-out ul { padding-left: 20px; }
+.v4-chart { width: 100%; height: auto; display: block; }
+.v4-chart text { font-family: inherit; fill: var(--mut); font-size: 11px; }
+.v4-legend { display: flex; gap: 14px; flex-wrap: wrap; font-size: 12px; color: var(--tx-sec); margin-top: 6px; }
+.v4-legend i { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 5px; vertical-align: -1px; }
+.v4-bar { height: 10px; border-radius: 6px; background: var(--card-sub); overflow: hidden; }
+.v4-bar > span { display: block; height: 100%; border-radius: 6px; }
+.v4-table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+.v4-table th, .v4-table td { padding: 7px 6px; border-bottom: 1px solid var(--ln); text-align: left; vertical-align: middle; }
+.v4-table th { font-size: 11px; color: var(--mut); text-transform: uppercase; letter-spacing: .3px; }
+.v4-table td.r, .v4-table th.r { text-align: right; }
+.v4-lock { position: fixed; inset: 0; z-index: 9999; background: linear-gradient(135deg, #064e3b, #0f172a); display: flex; align-items: center; justify-content: center; padding: 20px; }
+.v4-lock .box { background: var(--card); color: var(--tx); border-radius: 20px; padding: 24px; width: 100%; max-width: 340px; text-align: center; box-shadow: var(--shadow-lg); }
+.v4-lock input { font-size: 22px; text-align: center; letter-spacing: 8px; width: 100%; padding: 12px; margin: 12px 0; }
+.v4-search-res { max-height: 55vh; overflow-y: auto; margin-top: 10px; }
+.v4-search-res .v4-row { cursor: pointer; }
+.v4-search-res .v4-row:hover { background: var(--card-sub); }
+.v4-teaser { display: flex; gap: 12px; align-items: center; justify-content: space-between; flex-wrap: wrap; border-radius: 16px; padding: 14px 16px; margin-bottom: 12px; background: linear-gradient(135deg, var(--primary-light), var(--b-light)); border: 1px solid var(--ln); }
+@media print { .bottom-nav, .app-header, .fab-btn, #st { display: none !important; } .card { box-shadow: none; break-inside: avoid; } }
+.v4-2col { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 330px), 1fr)); gap: 14px; align-items: start; margin-bottom: 14px; }
+.v4-2col > .card { margin: 0 !important; }
+@media (max-width: 520px) {
+  .app-header .header-actions button[onclick="switchTab(13)"] { display: none; }
+  .app-header .header-actions { gap: 5px; }
+  .app-header .btn-icon { width: 34px; height: 34px; }
+}
+
 </style>
 
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#10b981">
 <script>
-if ('serviceWorker' in navigator) {
+if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
   window.addEventListener('load', () => {
     navigator.serviceWorker.register('./sw.js').then(() => console.log('SW registered')).catch(() => {});
   });
@@ -999,7 +697,8 @@ if ('serviceWorker' in navigator) {
       </div>
       <div class="header-actions">
         <button class="btn btn-secondary btn-sm no-print" onclick="switchTab(13)" title="Google Drive Bulut & Senkronizasyon">☁️ Bulut</button>
-        <button class="btn btn-primary btn-sm no-print" onclick="openCameraHUDModal()" title="Canlı Kamera & Küpe Tanıma HUD">📷 Kamera HUD</button>
+        <button class="btn btn-primary btn-sm no-print" onclick="switchTab(17)" title="Yapay Zeka & Kazanç Brifleri">🤖 Brif</button>
+        <button class="btn-icon no-print" onclick="v4OpenSearch()" title="Ara (küpe, cari, kasa)">🔍</button>
         <button class="btn-icon no-print" id="btnWhatsAppHeader" onclick="shareWhatsAppSummary()" title="Sürü Özetini WhatsApp ile Paylaş" style="background:#25D366; border-color:#20bd5a; color:#ffffff">
           <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" style="display:block">
             <path d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2zm.01 1.67c2.2 0 4.26.86 5.82 2.41a8.17 8.17 0 0 1 2.41 5.83c0 4.54-3.7 8.24-8.24 8.24-1.48 0-2.93-.4-4.2-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.19 8.19 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.24-8.24zm4.52 11.66c-.25-.13-1.47-.72-1.7-.81-.23-.08-.39-.13-.56.13-.17.25-.64.81-.79.97-.14.17-.29.19-.54.06-.25-.13-1.06-.39-2.02-1.24-.75-.67-1.25-1.49-1.39-1.74-.15-.25-.02-.39.11-.51.11-.11.25-.29.37-.44.12-.14.17-.25.25-.42.08-.17.04-.31-.02-.44-.06-.13-.56-1.35-.77-1.85-.2-.49-.41-.42-.56-.43h-.48c-.17 0-.44.06-.67.31-.23.25-.88.86-.88 2.1 0 1.24.9 2.44 1.03 2.61.12.17 1.77 2.7 4.29 3.79.6.26 1.07.41 1.43.53.6.19 1.15.16 1.58.1.48-.07 1.47-.6 1.68-1.18.21-.58.21-1.07.15-1.18-.06-.11-.23-.17-.48-.3z"/>
@@ -1046,14 +745,14 @@ if ('serviceWorker' in navigator) {
     <button class="bnav-item" data-t="3"><span class="icon">🐑</span>Sürü</button>
     <button class="bnav-item" data-t="12"><span class="icon">📒</span>Cari/Nakit</button>
     <button class="bnav-item" data-t="4"><span class="icon">💰</span>Kasa</button>
-    <button class="bnav-item" data-t="16"><span class="icon">📐</span>2D Plan</button>
-    <button class="bnav-item" data-t="7"><span class="icon">📦</span>Yem</button>
+    <button class="bnav-item" data-t="16"><span class="icon">🏦</span>Varlık</button>
+    <button class="bnav-item" data-t="17"><span class="icon">🤖</span>Brif</button>
   </nav>
 
   <!-- SAĞ ALT (+) YÜZEN TÜM EKRANLAR MENÜ BUTONU -->
-  <button class="fab-btn no-print" id="fabMainBtn" onclick="toggleFabMenu()" title="Tüm 16 Ekran ve Menü">＋</button>
+  <button class="fab-btn no-print" id="fabMainBtn" onclick="toggleFabMenu()" title="Tüm Ekranlar ve Menü">＋</button>
 
-  <!-- TÜM 16 EKRAN SEÇİCİ OVERLAY -->
+  <!-- TÜM EKRANLAR SEÇİCİ OVERLAY -->
   <div class="fab-overlay no-print" id="fabOverlay" onclick="onFabOverlayClick(event)">
     <div class="fab-menu-container" id="fabMenuContent"></div>
   </div>
@@ -1064,7 +763,7 @@ if ('serviceWorker' in navigator) {
   </div>
 </div>
 <script>
-/* KOYUN & KÜÇÜKBAŞ MUHASEBE PRO v3.1 */
+/* KOYUN & KÜÇÜKBAŞ MUHASEBE PRO v4.0 — Kamera HUD ve 2D plan kaldırıldı; banka/net varlık, AI brif, rapor modülleri eklendi */
 
 
 const DEF_CATS = [
@@ -8412,7 +8111,9 @@ const NAV_TABS = [
   { id: 13, title: "Bulut & Senkron", icon: "☁️" },
   { id: 14, title: "Ayarlar & Destek", icon: "⚙️" },
   { id: 15, title: "Kartlar & Krediler", icon: "💳" },
-  { id: 16, title: "2D Çiftlik Planı", icon: "📐" }
+  { id: 16, title: "Banka & Net Varlık", icon: "🏦" },
+  { id: 17, title: "Kazanç Brifleri (AI)", icon: "🤖" },
+  { id: 18, title: "Rapor & Analiz", icon: "📈" }
 ];
 
 const $ = id => document.getElementById(id);
@@ -10543,365 +10244,6 @@ function duplicateRation(rationId) {
   setStatus(`"${clone.name}" oluşturuldu.`);
 }
 
-// ==========================================================================
-// 3. 2D ÇİFTLİK VE MİMARİ CAD YERLEŞİM EKRANI (ENGINEERING CAD SYSTEM)
-// ==========================================================================
-
-function viewFarm2D() {
-  initPaddocksAndRations();
-  const paddocks = S.paddocks || [];
-  const animals = S.a.filter(a => a.st === "sürüde");
-
-  // Çiftlik mimari metraj istatistikleri
-  let totalClosedArea = 0;
-  let totalPastureArea = 0;
-  let totalCapacity = 0;
-
-  paddocks.forEach(p => {
-    const area = ((p.width / 20) * (p.height / 20)); // 20px = 1 metre
-    if (p.type === "mera") totalPastureArea += area;
-    else totalClosedArea += area;
-    totalCapacity += (+p.capacity || 0);
-  });
-
-  const totalFarmArea = totalClosedArea + totalPastureArea;
-  const totalHead = animals.length;
-  const avgAreaPerHead = totalHead > 0 ? (totalClosedArea / totalHead).toFixed(2) : "0.00";
-
-  return `
-    <!-- CAD MİMARİ KONTROL VE ÇİZİM KAPSAYICISI -->
-    <div class="cad-farm-container ${CAD_THEME === 'light' ? 'theme-light' : ''}" id="cadContainer">
-      <!-- CAD TOOLBAR -->
-      <div class="cad-toolbar">
-        <div class="cad-tool-group">
-          <span style="font-weight:800; font-size:13px; color:#38bdf8; display:flex; align-items:center; gap:6px">
-            📐 2D ÇİFTLİK CAD MİMARİSİ
-          </span>
-          <span class="badge badge-b">Ölçek 1:100 (1 Grid = 1 m)</span>
-        </div>
-
-        <div class="cad-tool-group">
-          <button class="cad-btn" onclick="openNewPaddockModal()" title="Yeni Bölme / Padok Çiz">+ Padok Çiz</button>
-          
-          <div style="display:flex; border:1px solid #334155; border-radius:6px; overflow:hidden">
-            <button class="cad-btn ${CAD_SNAP === 1.0 ? 'active' : ''}" onclick="CAD_SNAP=CAD_SNAP===1.0?0.5:(CAD_SNAP===0.5?0:1.0);renderApp()" title="Izgara Yakalama">
-              🧲 Snap: ${CAD_SNAP > 0 ? CAD_SNAP + 'm' : 'Kapalı'}
-            </button>
-            <button class="cad-btn ${CAD_SHOW_DIMS ? 'active' : ''}" onclick="CAD_SHOW_DIMS=!CAD_SHOW_DIMS;renderApp()" title="Ölçü Çizgileri">
-              📏 Ölçüler
-            </button>
-          </div>
-
-          <div style="display:flex; border:1px solid #334155; border-radius:6px; overflow:hidden">
-            <button class="cad-btn" onclick="cadZoom(1.15)">🔍＋</button>
-            <button class="cad-btn" onclick="cadZoom(0.85)">🔍－</button>
-            <button class="cad-btn" onclick="cadResetZoom()">%100</button>
-          </div>
-
-          <button class="cad-btn" onclick="CAD_THEME=CAD_THEME==='dark'?'light':'dark';renderApp()" title="Görünüm Modu">
-            ${CAD_THEME === 'dark' ? '☀️ Açık Pafta' : '🌙 Koyu Blueprint'}
-          </button>
-          <button class="cad-btn" onclick="exportCadBlueprint()" title="Planı JSON Olarak İndir">💾 Dışa Aktar</button>
-        </div>
-      </div>
-
-      <!-- MİMARİ METRAJ & ZOOTEKNİK REFAH BANDI -->
-      <div class="cad-stats-strip">
-        <div class="cad-stat-box">
-          <span>Toplam Ağıl Tabanı</span>
-          <span class="cad-stat-val">${totalClosedArea.toFixed(1)} m²</span>
-        </div>
-        <div class="cad-stat-box">
-          <span>Mera & Gezinti Alanı</span>
-          <span class="cad-stat-val" style="color:#10b981">${totalPastureArea.toFixed(1)} m²</span>
-        </div>
-        <div class="cad-stat-box">
-          <span>Toplam Padok / Bölme</span>
-          <span class="cad-stat-val" style="color:#a855f7">${paddocks.length} Adet</span>
-        </div>
-        <div class="cad-stat-box">
-          <span>Kurulu Kapasite</span>
-          <span class="cad-stat-val" style="color:#f59e0b">${totalCapacity} Baş</span>
-        </div>
-        <div class="cad-stat-box">
-          <span>Sürü Varlığı</span>
-          <span class="cad-stat-val">${totalHead} Baş (%${totalCapacity > 0 ? Math.round((totalHead/totalCapacity)*100) : 0} Dolu)</span>
-        </div>
-        <div class="cad-stat-box">
-          <span>Kapalı Alan / Baş</span>
-          <span class="cad-stat-val" style="color:${+avgAreaPerHead >= 1.5 ? '#10b981' : '#f59e0b'}">${avgAreaPerHead} m² / hayvan</span>
-        </div>
-      </div>
-
-      <!-- ÇİZİM VE YERLEŞİM ALANI (VIEWPORT) -->
-      <div class="cad-viewport" id="cadViewport">
-        <div class="cad-canvas" id="cadCanvas" style="transform: scale(${CAD_ZOOM});">
-          ${paddocks.map(p => renderCadPaddock(p)).join("")}
-        </div>
-      </div>
-    </div>
-  `;
-}
-
-function renderCadPaddock(p) {
-  // Ölçü hesaplamaları (20px = 1 metre)
-  const widthM = (p.width / 20).toFixed(1);
-  const heightM = (p.height / 20).toFixed(1);
-  const areaM2 = (widthM * heightM).toFixed(1);
-
-  // Padoktaki hayvanlar ve gruplar
-  const residentAnimals = S.a.filter(a => a.st === "sürüde" && a.pad && a.pad.toLowerCase() === p.name.toLowerCase());
-  const residentCount = residentAnimals.length;
-  const capacity = p.capacity || 50;
-  const fillPct = Math.round((residentCount / capacity) * 100);
-
-  // Bu padokta hangi gruplardan hayvan var?
-  const groupCounts = {};
-  residentAnimals.forEach(a => {
-    (a.grp || []).forEach(gId => {
-      groupCounts[gId] = (groupCounts[gId] || 0) + 1;
-    });
-  });
-  const residentGroups = Object.keys(groupCounts).map(gId => {
-    const g = (S.groups || []).find(x => x.id === +gId);
-    return g ? { name: g.name, color: g.color, count: groupCounts[gId] } : null;
-  }).filter(Boolean);
-
-  // Rasyon bilgisi
-  const assignedRation = (S.rations || []).find(r => r.id === p.rationId) || 
-    (p.type === 'mera' ? (S.rations || []).find(r => r.target === 'Mera') : (S.rations || []).find(r => r.target === 'Besi'));
-
-  const densityPerAnimal = residentCount > 0 ? (areaM2 / residentCount).toFixed(2) : null;
-  const isSelected = CAD_SELECTED_PAD_ID === p.id;
-
-  return `
-    <div class="cad-paddock type-${p.type || 'besi'} ${isSelected ? 'selected' : ''}" 
-         id="${p.id}" 
-         style="left:${p.x}px; top:${p.y}px; width:${p.width}px; height:${p.height}px;"
-         onclick="onCadPaddockClick('${p.id}', event)">
-      
-      <div class="cad-paddock-inner-wall"></div>
-
-      ${CAD_SHOW_DIMS ? `
-        <div class="cad-paddock-dim-top">◀━━━ ${widthM} m ━━━▶</div>
-        <div class="cad-paddock-dim-left">◀━━ ${heightM} m ━━▶</div>
-      ` : ''}
-
-      <!-- PADDOCK HEADER (DRAG TUTAMACI) -->
-      <div class="cad-paddock-hdr" onmousedown="startPaddockDrag('${p.id}', event)" ontouchstart="startPaddockDrag('${p.id}', event)">
-        <span style="display:flex; align-items:center; gap:5px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap">
-          <span>${p.type === 'mera' ? '🏔️' : (p.type === 'dogum' ? '🍼' : (p.type === 'revir' ? '🩺' : '🏡'))}</span>
-          <span>${E(p.name)}</span>
-        </span>
-        <div style="display:flex; gap:3px">
-          <span class="cad-dim-badge">${areaM2} m²</span>
-        </div>
-      </div>
-
-      <!-- PADDOCK CONTENT (HAYVAN VE GRUP BİLGİLERİ) -->
-      <div class="cad-paddock-body" ondblclick="openPaddockDetailModal('${p.id}')">
-        <div>
-          <!-- DOLULUK GÖSTERGESİ -->
-          <div style="display:flex; justify-content:space-between; align-items:center; font-size:10.5px; margin-bottom:3px">
-            <span>Doluluk: <b>${residentCount} / ${capacity} Baş</b></span>
-            <span style="font-weight:700; color:${fillPct > 100 ? '#ef4444' : (fillPct >= 80 ? '#f59e0b' : '#10b981')}">%${fillPct}</span>
-          </div>
-          <div style="height:4px; background:rgba(255,255,255,0.15); border-radius:2px; overflow:hidden">
-            <div style="height:100%; width:${Math.min(100, fillPct)}%; background:${fillPct > 100 ? '#ef4444' : (fillPct >= 80 ? '#f59e0b' : '#10b981')};"></div>
-          </div>
-        </div>
-
-        <!-- GRUPLAR VE RASYON ETİKETLERİ -->
-        <div style="margin:4px 0; display:flex; flex-direction:column; gap:3px; overflow:hidden">
-          ${residentGroups.length > 0 ? residentGroups.map(rg => `
-            <span class="badge" style="background:${rg.color}33; color:${rg.color}; font-size:9.5px; padding:2px 5px; text-overflow:ellipsis; overflow:hidden; white-space:nowrap">
-              🏷️ ${E(rg.name)} (${rg.count} Baş)
-            </span>
-          `).join("") : `<span style="font-size:10px; color:#94a3b8; font-style:italic">Grup atanmamış</span>`}
-
-          ${assignedRation ? `
-            <span style="font-size:9.5px; color:#38bdf8; display:flex; align-items:center; gap:3px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap">
-              🌾 ${E(assignedRation.name)}
-            </span>
-          ` : ''}
-        </div>
-
-        <!-- REFAH METRİĞİ VE AKSİYON BUTONLARI -->
-        <div style="display:flex; justify-content:space-between; align-items:center; font-size:10px; border-top:1px solid rgba(255,255,255,0.10); padding-top:4px">
-          <span style="color:#cbd5e1">${densityPerAnimal ? `${densityPerAnimal} m²/baş` : 'Boş Bölme'}</span>
-          <button class="btn btn-secondary btn-sm" style="padding:2px 6px; font-size:10px" onclick="openPaddockDetailModal('${p.id}'); event.stopPropagation()">İncele ⚙️</button>
-        </div>
-      </div>
-
-      <!-- 8 NOKTADAN CAD RESIZE TUTAMAÇLARI -->
-      <div class="cad-resize-handle cad-handle-nw" onmousedown="startPaddockResize('${p.id}', 'nw', event)"></div>
-      <div class="cad-resize-handle cad-handle-ne" onmousedown="startPaddockResize('${p.id}', 'ne', event)"></div>
-      <div class="cad-resize-handle cad-handle-sw" onmousedown="startPaddockResize('${p.id}', 'sw', event)"></div>
-      <div class="cad-resize-handle cad-handle-se" onmousedown="startPaddockResize('${p.id}', 'se', event)"></div>
-      <div class="cad-resize-handle cad-handle-n"  onmousedown="startPaddockResize('${p.id}', 'n', event)"></div>
-      <div class="cad-resize-handle cad-handle-s"  onmousedown="startPaddockResize('${p.id}', 's', event)"></div>
-      <div class="cad-resize-handle cad-handle-w"  onmousedown="startPaddockResize('${p.id}', 'w', event)"></div>
-      <div class="cad-resize-handle cad-handle-e"  onmousedown="startPaddockResize('${p.id}', 'e', event)"></div>
-    </div>
-  `;
-}
-
-// CAD İNTERAKTİF DRAG & RESIZE MOTORU
-let CAD_DRAG_STATE = null;
-
-function startPaddockDrag(padId, e) {
-  e.preventDefault();
-  e.stopPropagation();
-  CAD_SELECTED_PAD_ID = padId;
-  const p = (S.paddocks || []).find(x => x.id === padId);
-  if (!p) return;
-
-  const clientX = e.touches ? e.touches[0].clientX : e.clientX;
-  const clientY = e.touches ? e.touches[0].clientY : e.clientY;
-
-  CAD_DRAG_STATE = {
-    type: "move",
-    padId,
-    startX: clientX,
-    startY: clientY,
-    initX: p.x,
-    initY: p.y
-  };
-
-  window.addEventListener("mousemove", onCadPointerMove);
-  window.addEventListener("touchmove", onCadPointerMove, { passive: false });
-  window.addEventListener("mouseup", onCadPointerUp);
-  window.addEventListener("touchend", onCadPointerUp);
-}
-
-function startPaddockResize(padId, handle, e) {
-  e.preventDefault();
-  e.stopPropagation();
-  CAD_SELECTED_PAD_ID = padId;
-  const p = (S.paddocks || []).find(x => x.id === padId);
-  if (!p) return;
-
-  const clientX = e.touches ? e.touches[0].clientX : e.clientX;
-  const clientY = e.touches ? e.touches[0].clientY : e.clientY;
-
-  CAD_DRAG_STATE = {
-    type: "resize",
-    padId,
-    handle,
-    startX: clientX,
-    startY: clientY,
-    initX: p.x,
-    initY: p.y,
-    initW: p.width,
-    initH: p.height
-  };
-
-  window.addEventListener("mousemove", onCadPointerMove);
-  window.addEventListener("touchmove", onCadPointerMove, { passive: false });
-  window.addEventListener("mouseup", onCadPointerUp);
-  window.addEventListener("touchend", onCadPointerUp);
-}
-
-function onCadPointerMove(e) {
-  if (!CAD_DRAG_STATE) return;
-  e.preventDefault();
-  const clientX = e.touches ? e.touches[0].clientX : e.clientX;
-  const clientY = e.touches ? e.touches[0].clientY : e.clientY;
-
-  const p = (S.paddocks || []).find(x => x.id === CAD_DRAG_STATE.padId);
-  if (!p) return;
-
-  const dx = (clientX - CAD_DRAG_STATE.startX) / CAD_ZOOM;
-  const dy = (clientY - CAD_DRAG_STATE.startY) / CAD_ZOOM;
-
-  const snapStep = CAD_SNAP > 0 ? (CAD_SNAP * 20) : 1; // 20px = 1 metre
-
-  if (CAD_DRAG_STATE.type === "move") {
-    let nx = CAD_DRAG_STATE.initX + dx;
-    let ny = CAD_DRAG_STATE.initY + dy;
-    if (CAD_SNAP > 0) {
-      nx = Math.round(nx / snapStep) * snapStep;
-      ny = Math.round(ny / snapStep) * snapStep;
-    }
-    p.x = Math.max(0, nx);
-    p.y = Math.max(0, ny);
-  } else if (CAD_DRAG_STATE.type === "resize") {
-    const h = CAD_DRAG_STATE.handle;
-    let nw = CAD_DRAG_STATE.initW;
-    let nh = CAD_DRAG_STATE.initH;
-    let nx = CAD_DRAG_STATE.initX;
-    let ny = CAD_DRAG_STATE.initY;
-
-    if (h.includes("e")) nw += dx;
-    if (h.includes("s")) nh += dy;
-    if (h.includes("w")) { nw -= dx; nx += dx; }
-    if (h.includes("n")) { nh -= dy; ny += dy; }
-
-    if (CAD_SNAP > 0) {
-      nw = Math.round(nw / snapStep) * snapStep;
-      nh = Math.round(nh / snapStep) * snapStep;
-      nx = Math.round(nx / snapStep) * snapStep;
-      ny = Math.round(ny / snapStep) * snapStep;
-    }
-
-    if (nw >= 80) { p.width = nw; p.x = nx; }
-    if (nh >= 60) { p.height = nh; p.y = ny; }
-  }
-
-  // Hızlı DOM güncellemesi (akıcı mimari çizim deneyimi)
-  const el = $(p.id);
-  if (el) {
-    el.style.left = p.x + "px";
-    el.style.top = p.y + "px";
-    el.style.width = p.width + "px";
-    el.style.height = p.height + "px";
-
-    const widthM = (p.width / 20).toFixed(1);
-    const heightM = (p.height / 20).toFixed(1);
-    const areaM2 = (widthM * heightM).toFixed(1);
-
-    const dimTop = el.querySelector(".cad-paddock-dim-top");
-    if (dimTop) dimTop.textContent = `◀━━━ ${widthM} m ━━━▶`;
-    const dimLeft = el.querySelector(".cad-paddock-dim-left");
-    if (dimLeft) dimLeft.textContent = `◀━━ ${heightM} m ━━▶`;
-    const badge = el.querySelector(".cad-dim-badge");
-    if (badge) badge.textContent = `${areaM2} m²`;
-  }
-}
-
-function onCadPointerUp() {
-  if (CAD_DRAG_STATE) {
-    CAD_DRAG_STATE = null;
-    save();
-    renderApp();
-  }
-  window.removeEventListener("mousemove", onCadPointerMove);
-  window.removeEventListener("touchmove", onCadPointerMove);
-  window.removeEventListener("mouseup", onCadPointerUp);
-  window.removeEventListener("touchend", onCadPointerUp);
-}
-
-function onCadPaddockClick(padId, e) {
-  CAD_SELECTED_PAD_ID = padId;
-  const all = document.querySelectorAll(".cad-paddock");
-  all.forEach(el => el.classList.remove("selected"));
-  const target = $(padId);
-  if (target) target.classList.add("selected");
-}
-
-function cadZoom(factor) {
-  CAD_ZOOM = Math.max(0.4, Math.min(2.5, +(CAD_ZOOM * factor).toFixed(2)));
-  const canvas = $("cadCanvas");
-  if (canvas) canvas.style.transform = `scale(${CAD_ZOOM})`;
-}
-
-function cadResetZoom() {
-  CAD_ZOOM = 1.0;
-  const canvas = $("cadCanvas");
-  if (canvas) canvas.style.transform = `scale(1.0)`;
-}
-
-// PADOK DETAY / MİMARİ DENETÇİ (INSPECTOR MODAL)
 function openPaddockDetailModal(padId) {
   initPaddocksAndRations();
   const p = (S.paddocks || []).find(x => x.id === padId);
@@ -11190,26 +10532,8 @@ function saveNewCadPaddock() {
     CAD_SELECTED_PAD_ID = newPad.id;
   });
   closeModal();
-  setStatus(`📐 "${name}" mimari plana eklendi.`);
+  setStatus(`📍 "${name}" padoku eklendi.`);
 }
-
-function exportCadBlueprint() {
-  initPaddocksAndRations();
-  const data = {
-    farmName: S.farmName,
-    exportedAt: new Date().toISOString(),
-    paddocks: S.paddocks,
-    rations: S.rations
-  };
-  const blob = new Blob([JSON.stringify(data, null, 2)], { type: "application/json" });
-  const a = document.createElement("a");
-  a.href = URL.createObjectURL(blob);
-  a.download = `ciftlik_mimari_plan_${iso(new Date())}.json`;
-  a.click();
-  setStatus("Blueprint mimari planı dışa aktarıldı.");
-}
-
-
 
 /* ==========================================================================
    GÖRÜNÜM 3: SÜRÜ & HAYVANLAR (TOPLU İŞLEM & KÜPELER)
@@ -15649,7 +14973,7 @@ async function init() {
     const j = localStorage.getItem("koyun");
     if (j) {
       const parsed = JSON.parse(j);
-      if (parsed && Array.isArray(parsed.a) && parsed.a.length >= 50 && parsed.a.some(x => x.k && x.k.includes("YSN"))) {
+      if (parsed && Array.isArray(parsed.a) && Array.isArray(parsed.e) && (parsed.a.length + parsed.e.length) > 0) {
         S = Object.assign({}, S, parsed);
       } else {
         localStorage.setItem("koyun", JSON.stringify(S));
@@ -15671,7 +14995,7 @@ async function init() {
         const sn = await ref.get();
         if (sn.exists && sn.data().json) {
           const parsed = JSON.parse(sn.data().json);
-          if (parsed && Array.isArray(parsed.a) && parsed.a.length >= 50) {
+          if (parsed && Array.isArray(parsed.a) && parsed.a.length > 0) {
             S = Object.assign({}, S, parsed);
           }
         } else {
@@ -15691,7 +15015,7 @@ async function init() {
         const text = await resp.text();
         if (!text.includes("<!DOCTYPE") && !text.includes("<html")) {
           const cloudData = JSON.parse(text);
-          if (cloudData && cloudData.data && Array.isArray(cloudData.data.a) && cloudData.data.a.length >= 50) {
+          if (cloudData && cloudData.data && Array.isArray(cloudData.data.a) && cloudData.data.a.length > 0) {
             S = Object.assign({}, S, cloudData.data);
             repairStateShape();
             try { localStorage.setItem("koyun", JSON.stringify(S)); } catch (e) {}
@@ -15706,6 +15030,7 @@ async function init() {
   buildNavPills();
   setupEventListeners();
   renderApp();
+  v4LockIfNeeded();
 }
 
 async function save() {
@@ -15840,7 +15165,7 @@ function renderApp() {
       viewDashboard, viewScorecard, viewRation, viewFlock, viewLedger,
       viewBuySell, viewGroups, viewFeeds, viewHealth, viewReproduction,
       viewQurban, viewWeights, viewReports, viewCloudSync, viewSettings,
-      viewCardsAndLoans, viewFarm2D
+      viewCardsAndLoans, viewNetWorth, viewBriefs, viewAnalytics
     ];
     const view = views[T] || views[0];
     mainEl.innerHTML = view();
@@ -16085,686 +15410,6 @@ window.addEventListener("unhandledrejection", function (event) {
 // ÇALIŞTIR
 init();
 
-/* ==========================================================================
-   FABRİKA OTOMASYONU: KAMERA HUD, KÜPE TANIMA, MERA/BESİ & METOT 4 MOTORLARI
-   ========================================================================== */
-
-let HUD_STREAM = null;
-let HUD_ACTIVE_ANIMAL_ID = 0;
-let HUD_VOICE_RECOGNITION = null;
-let HUD_IS_LISTENING = false;
-let HUD_SCANNED_CANDIDATE = null;
-let HUD_AUTO_SCAN_TIMER = null;
-let HUD_AUTO_SCAN_ACTIVE = false;
-let HUD_TORCH_ACTIVE = false;
-let HUD_FACING_MODE = 'environment';
-let HUD_BARCODE_DETECTOR = null;
-
-if ('BarcodeDetector' in window) {
-  try {
-    HUD_BARCODE_DETECTOR = new BarcodeDetector({
-      formats: ['code_128', 'code_39', 'ean_13', 'ean_8', 'qr_code', 'data_matrix', 'itf']
-    });
-  } catch (e) {
-    HUD_BARCODE_DETECTOR = null;
-  }
-}
-
-// Sesli & Haptik Geri Bildirim Motoru (Ağıl ve Mera Şartları İçin)
-function playRecognitionSound(isSuccess = true) {
-  try {
-    const AudioCtx = window.AudioContext || window.webkitAudioContext;
-    if (!AudioCtx) return;
-    const ctx = new AudioCtx();
-    const osc = ctx.createOscillator();
-    const gain = ctx.createGain();
-    osc.type = 'sine';
-    if (isSuccess) {
-      osc.frequency.setValueAtTime(587.33, ctx.currentTime);
-      osc.frequency.exponentialRampToValueAtTime(880, ctx.currentTime + 0.12);
-      gain.gain.setValueAtTime(0.2, ctx.currentTime);
-      gain.gain.exponentialRampToValueAtTime(0.01, ctx.currentTime + 0.3);
-      osc.connect(gain);
-      gain.connect(ctx.destination);
-      osc.start();
-      osc.stop(ctx.currentTime + 0.3);
-    } else {
-      osc.frequency.setValueAtTime(320, ctx.currentTime);
-      gain.gain.setValueAtTime(0.15, ctx.currentTime);
-      gain.gain.exponentialRampToValueAtTime(0.01, ctx.currentTime + 0.2);
-      osc.connect(gain);
-      gain.connect(ctx.destination);
-      osc.start();
-      osc.stop(ctx.currentTime + 0.2);
-    }
-  } catch (e) {}
-}
-
-function triggerHapticFeedback(pattern = [40, 50, 80]) {
-  if (navigator.vibrate) {
-    try { navigator.vibrate(pattern); } catch (e) {}
-  }
-}
-
-// 1. CANLI KAMERA HUD & KÜPE/BARKOD/YÜZ TANIMA VİZÖRÜ
-function openCameraHUDModal() {
-  const activeAnimals = S.a.filter(a => a.st === "sürüde");
-  if (activeAnimals.length > 0 && !HUD_ACTIVE_ANIMAL_ID) {
-    HUD_ACTIVE_ANIMAL_ID = activeAnimals[0].id;
-  }
-  const modal = $("modalContent");
-  if (!modal) return;
-  modal.style.maxWidth = "740px";
-  modal.style.padding = "12px";
-  
-  modal.innerHTML = `
-    <div class="modal-header" style="margin-bottom:8px">
-      <div class="modal-title" style="display:flex; align-items:center; gap:8px">
-        <span>📷 Canlı Hayvan Yüzü, Vücudu & Barkod Vizörü</span>
-        <span class="badge badge-g" id="hudCameraStatus">AI Vizör Aktif</span>
-      </div>
-      <button class="close-modal" onclick="closeCameraHUD()">✕</button>
-    </div>
-
-    <div class="camera-hud-container">
-      <div class="camera-video-wrap">
-        <video id="hudVideo" autoplay playsinline muted></video>
-        <canvas id="hudCanvas" style="display:none"></canvas>
-        <div class="hud-reticle-overlay">
-          <div class="hud-reticle-box"></div>
-          <div style="color:#4ade80; font-size:12px; font-weight:800; margin-top:8px; text-shadow:0 1px 4px #000; text-align:center">
-            🎯 HAYVANI VEYA KÜPEYİ KADRAJA ALIN (BARKOD / YÜZ / VÜCUT)
-          </div>
-        </div>
-
-        <!-- KAMERA HATA VE GALERİDEN YÜKLEME FALLBACK KUTUSU -->
-        <div id="hudCameraFallbackBox" style="display:none; position:absolute; inset:0; background:rgba(0,0,0,0.92); z-index:20; flex-direction:column; align-items:center; justify-content:center; padding:20px; text-align:center">
-          <div style="font-size:36px; margin-bottom:8px">📷</div>
-          <b style="font-size:15px; color:#f87171; margin-bottom:4px">Canlı Kamera Akışı Açılamadı</b>
-          <div id="hudFallbackErrMsg" style="font-size:12px; color:#cbd5e1; max-width:320px; margin-bottom:14px">
-            Tarayıcı izin vermiyor veya kamera başka bir uygulama tarafından kullanılıyor olabilir.
-          </div>
-          <button class="btn btn-primary" style="padding:10px 18px; font-size:13.5px; font-weight:800" onclick="$('hudFallbackFileInput').click()">
-            📸 Telefon Kamerasından Çek / Fotoğraf Seç
-          </button>
-        </div>
-
-        <!-- TESPİT EDİLEN HAYVAN ONAY KARTI -->
-        <div id="hudPromptContainer"></div>
-      </div>
-
-      <!-- ÜST BİLGİ VE MOD SEÇİCİ BAR -->
-      <div class="hud-top-bar">
-        <div class="hud-pill">
-          <span style="color:#22c55e">●</span>
-          <span>Biyometrik & Barkod</span>
-        </div>
-        <div style="display:flex; gap:6px; flex-wrap:wrap">
-          <button class="btn btn-sm hud-pill" id="hudTorchBtn" onclick="toggleHUDTorch()" style="cursor:pointer" title="Karanlık Ağıllar İçin Flaş/Fener Aç">
-            🔦 Fener
-          </button>
-          <button class="btn btn-sm hud-pill" id="hudAutoScanBtn" onclick="toggleHUDAutoScan()" style="cursor:pointer" title="Otomatik Sürekli Tarama Aç/Kapat">
-            ⚡ Otomatik: Kapalı
-          </button>
-          <button class="btn btn-sm hud-pill" onclick="switchHUDCameraFacing()" style="cursor:pointer" title="Ön/Arka Kamera Değiştir">
-            🔄 Çevir
-          </button>
-        </div>
-      </div>
-
-      <!-- ALT CANLI HAYVAN BİLGİ KARTI & HIZLI AKSİYON DÜĞMELERİ -->
-      <div class="hud-animal-card" id="hudAnimalCard">
-        ${renderHUDAnimalCardContent()}
-      </div>
-    </div>
-
-    <!-- TARAMA BUTONU, FALLBACK & HIZLI SEÇİM -->
-    <div style="margin-top:10px; display:flex; gap:8px; align-items:center; flex-wrap:wrap">
-      <button class="btn btn-primary" style="flex:1.4; padding:12px; font-size:14px; font-weight:800" onclick="scanAndIdentifyAnimalLive(false)">
-        🔍 Tara (Küpe/QR + Öğretilmiş Fotoğraf)
-      </button>
-      <input type="file" id="hudFallbackFileInput" accept="image/*" capture="environment" style="display:none" onchange="handleHUDFallbackFile(event)">
-      <button class="btn btn-secondary btn-sm" onclick="$('hudFallbackFileInput').click()" title="Kamera çalışmıyorsa galeriden veya doğrudan fotoğraf çek">
-        📁 Fotoğraf Çek/Yükle
-      </button>
-      <select id="hudManualSelect" style="flex:1; min-width:160px; padding:10px; font-size:12.5px" onchange="selectHUDAnimal(this.value)">
-        ${activeAnimals.map(a => `<option value="${a.id}" ${a.id === HUD_ACTIVE_ANIMAL_ID ? 'selected' : ''}>${a.k} (${a.cat || 'Koyun'})</option>`).join('')}
-      </select>
-    </div>
-  `;
-  openModal();
-  startCameraStream();
-}
-
-// Fener / Flaş (Torch) Kontrolü
-async function toggleHUDTorch() {
-  if (!HUD_STREAM) {
-    alert("Kamera akışı aktif değil.");
-    return;
-  }
-  const track = HUD_STREAM.getVideoTracks()[0];
-  if (!track) return;
-  try {
-    const capabilities = track.getCapabilities ? track.getCapabilities() : {};
-    if (!capabilities.torch) {
-      alert("Cihazınızın feneri (flaşı) tarayıcı donanım erişiminde desteklenmiyor.");
-      return;
-    }
-    HUD_TORCH_ACTIVE = !HUD_TORCH_ACTIVE;
-    await track.applyConstraints({
-      advanced: [{ torch: HUD_TORCH_ACTIVE }]
-    });
-    const btn = $('hudTorchBtn');
-    if (btn) {
-      btn.innerHTML = HUD_TORCH_ACTIVE ? '🔦 Fener: Açık' : '🔦 Fener';
-      btn.style.background = HUD_TORCH_ACTIVE ? '#f59e0b' : '';
-      btn.style.color = HUD_TORCH_ACTIVE ? '#000' : '';
-    }
-  } catch (err) {
-    alert("Fener açılamadı: " + err.message);
-  }
-}
-
-// Otomatik Canlı Tarama (Auto-Scan) Modu
-function toggleHUDAutoScan() {
-  HUD_AUTO_SCAN_ACTIVE = !HUD_AUTO_SCAN_ACTIVE;
-  const btn = $('hudAutoScanBtn');
-  const reticle = document.querySelector('.hud-reticle-box');
-
-  if (HUD_AUTO_SCAN_ACTIVE) {
-    if (btn) {
-      btn.innerHTML = '⚡ Otomatik: Açık';
-      btn.style.background = 'var(--primary)';
-      btn.style.color = '#fff';
-    }
-    if (reticle) reticle.style.borderColor = '#38bdf8';
-
-    if (HUD_AUTO_SCAN_TIMER) clearInterval(HUD_AUTO_SCAN_TIMER);
-    HUD_AUTO_SCAN_TIMER = setInterval(() => {
-      const promptBox = $('hudPromptContainer');
-      if (promptBox && promptBox.children.length > 0) return;
-      scanAndIdentifyAnimalLive(true);
-    }, 1200);
-    setStatus("Otomatik tarama devrede. Kamerayı hayvana veya küpeye doğrultun.");
-  } else {
-    if (btn) {
-      btn.innerHTML = '⚡ Otomatik: Kapalı';
-      btn.style.background = '';
-      btn.style.color = '';
-    }
-    if (reticle) reticle.style.borderColor = '#22c55e';
-    if (HUD_AUTO_SCAN_TIMER) {
-      clearInterval(HUD_AUTO_SCAN_TIMER);
-      HUD_AUTO_SCAN_TIMER = null;
-    }
-    setStatus("Otomatik tarama durduruldu.");
-  }
-}
-
-// Kamera Akışını Başlatma ve Donanım Teşhisi
-async function startCameraStream() {
-  const video = $('hudVideo');
-  const fallbackBox = $('hudCameraFallbackBox');
-  if (!video) return;
-
-  try {
-    if (HUD_STREAM) {
-      HUD_STREAM.getTracks().forEach(t => t.stop());
-      HUD_STREAM = null;
-    }
-
-    const constraints = {
-      video: {
-        facingMode: { ideal: HUD_FACING_MODE },
-        width: { ideal: 1280, max: 1920 },
-        height: { ideal: 720, max: 1080 }
-      },
-      audio: false
-    };
-
-    HUD_STREAM = await navigator.mediaDevices.getUserMedia(constraints);
-    video.srcObject = HUD_STREAM;
-    await video.play();
-
-    if (fallbackBox) fallbackBox.style.display = 'none';
-    if ($('hudCameraStatus')) {
-      $('hudCameraStatus').textContent = 'AI Vizör Aktif';
-      $('hudCameraStatus').className = 'badge badge-g';
-    }
-
-    // Fener desteğini kontrol et
-    const track = HUD_STREAM.getVideoTracks()[0];
-    if (track && track.getCapabilities) {
-      const caps = track.getCapabilities();
-      const torchBtn = $('hudTorchBtn');
-      if (torchBtn) {
-        torchBtn.style.display = caps.torch ? 'inline-flex' : 'none';
-      }
-    }
-  } catch (err) {
-    console.warn('Canlı kamera akışı başlatılamadı:', err);
-    if ($('hudCameraStatus')) {
-      $('hudCameraStatus').textContent = 'Fotoğraf / Manuel Mod';
-      $('hudCameraStatus').className = 'badge badge-amber';
-    }
-    if (fallbackBox) {
-      fallbackBox.style.display = 'flex';
-      const errMsg = $('hudFallbackErrMsg');
-      if (errMsg) {
-        errMsg.textContent = err.name === 'NotAllowedError'
-          ? 'Kamera izni verilmedi. Tarayıcı ayarlarından kameraya izin verin veya aşağıdaki butondan fotoğraf çekin.'
-          : (err.message || 'Canlı akış açılamadı. Fotoğraf çekerek devam edebilirsiniz.');
-      }
-    }
-  }
-}
-
-function switchHUDCameraFacing() {
-  HUD_FACING_MODE = HUD_FACING_MODE === 'environment' ? 'user' : 'environment';
-  startCameraStream();
-}
-
-function closeCameraHUD() {
-  if (HUD_STREAM) {
-    HUD_STREAM.getTracks().forEach(t => t.stop());
-    HUD_STREAM = null;
-  }
-  if (HUD_AUTO_SCAN_TIMER) {
-    clearInterval(HUD_AUTO_SCAN_TIMER);
-    HUD_AUTO_SCAN_TIMER = null;
-  }
-  HUD_AUTO_SCAN_ACTIVE = false;
-  HUD_TORCH_ACTIVE = false;
-  if (HUD_VOICE_RECOGNITION && HUD_IS_LISTENING) {
-    HUD_VOICE_RECOGNITION.stop();
-    HUD_IS_LISTENING = false;
-  }
-  closeModal();
-}
-
-function handleHUDFallbackFile(event) {
-  const file = event.target.files[0];
-  if (!file) return;
-  const reader = new FileReader();
-  reader.onload = (e) => {
-    const img = new Image();
-    img.onload = () => {
-      const canvas = $('hudCanvas') || document.createElement('canvas');
-      canvas.width = 300;
-      canvas.height = 300;
-      const ctx = canvas.getContext('2d');
-      ctx.drawImage(img, 0, 0, 300, 300);
-      const dataUrl = canvas.toDataURL('image/jpeg', 0.8);
-      const sig = extractCanvasVisualSignature(canvas);
-      processImageBitmapForRecognition(canvas, dataUrl, sig, false);
-    };
-    img.src = e.target.result;
-  };
-  reader.readAsDataURL(file);
-}
-
-// Biyometrik Renk & Doku Histogram Çıkarıcı
-function extractCanvasVisualSignature(canvas) {
-  const ctx = canvas.getContext('2d');
-  const w = canvas.width, h = canvas.height;
-  const imgData = ctx.getImageData(0, 0, w, h);
-  const d = imgData.data;
-
-  let rSum = 0, gSum = 0, bSum = 0;
-  const histR = new Array(8).fill(0);
-  const histG = new Array(8).fill(0);
-  const histB = new Array(8).fill(0);
-  const histLum = new Array(8).fill(0);
-
-  let samples = 0;
-  for (let i = 0; i < d.length; i += 16) {
-    const r = d[i], g = d[i+1], b = d[i+2];
-    rSum += r; gSum += g; bSum += b;
-    histR[Math.min(7, Math.floor(r / 32))]++;
-    histG[Math.min(7, Math.floor(g / 32))]++;
-    histB[Math.min(7, Math.floor(b / 32))]++;
-    const lum = Math.floor((0.299 * r + 0.587 * g + 0.114 * b) / 32);
-    histLum[Math.min(7, lum)]++;
-    samples++;
-  }
-
-  const s = samples || 1;
-  return {
-    avgR: Math.round(rSum / s),
-    avgG: Math.round(gSum / s),
-    avgB: Math.round(bSum / s),
-    histR: histR.map(v => Math.round((v / s) * 100)),
-    histG: histG.map(v => Math.round((v / s) * 100)),
-    histB: histB.map(v => Math.round((v / s) * 100)),
-    histLum: histLum.map(v => Math.round((v / s) * 100))
-  };
-}
-
-function calculateSignatureSimilarity(sig1, sig2) {
-  if (!sig1 || !sig2 || !sig1.histLum || !sig2.histLum) return 50;
-
-  const colorDiff = (Math.abs(sig1.avgR - sig2.avgR) + Math.abs(sig1.avgG - sig2.avgG) + Math.abs(sig1.avgB - sig2.avgB)) / 3;
-  const colorSim = Math.max(0, 100 - colorDiff);
-
-  let lumOverlap = 0;
-  for (let i = 0; i < 8; i++) {
-    lumOverlap += Math.min(sig1.histLum[i] || 0, sig2.histLum[i] || 0);
-  }
-
-  let rgbOverlap = 0;
-  if (sig1.histR && sig2.histR) {
-    for (let i = 0; i < 8; i++) {
-      rgbOverlap += Math.min(sig1.histR[i] || 0, sig2.histR[i] || 0) +
-                    Math.min(sig1.histG[i] || 0, sig2.histG[i] || 0) +
-                    Math.min(sig1.histB[i] || 0, sig2.histB[i] || 0);
-    }
-    rgbOverlap = rgbOverlap / 3;
-  } else {
-    rgbOverlap = lumOverlap;
-  }
-
-  return Math.round(colorSim * 0.35 + lumOverlap * 0.35 + rgbOverlap * 0.30);
-}
-
-// Canlı Tarama ve Çift Çekirdekli Algılama Motoru
-async function scanAndIdentifyAnimalLive(isAuto = false) {
-  const video = $('hudVideo');
-  const canvas = $('hudCanvas');
-  if (!video || !video.videoWidth) {
-    if (!isAuto) alert('Kamera görüntüsü henüz hazır değil.');
-    return;
-  }
-
-  // 1. ADIM: NATIVE BARKOD / QR KONTROLÜ
-  if (HUD_BARCODE_DETECTOR) {
-    try {
-      const barcodes = await HUD_BARCODE_DETECTOR.detect(video);
-      if (barcodes && barcodes.length > 0) {
-        for (const b of barcodes) {
-          const raw = (b.rawValue || '').trim();
-          if (raw) {
-            const activeAnimals = S.a.filter(a => a.st === 'sürüde');
-            const match = activeAnimals.find(a => 
-              a.k.toLowerCase() === raw.toLowerCase() ||
-              a.k.toLowerCase().includes(raw.toLowerCase()) ||
-              raw.toLowerCase().includes(a.k.toLowerCase())
-            );
-            if (match) {
-              canvas.width = 300;
-              canvas.height = 300;
-              const ctx = canvas.getContext('2d');
-              ctx.drawImage(video, 0, 0, 300, 300);
-              const capturedPhotoData = canvas.toDataURL('image/jpeg', 0.75);
-
-              playRecognitionSound(true);
-              triggerHapticFeedback([50, 40, 100]);
-              HUD_SCANNED_CANDIDATE = {
-                animalId: match.id,
-                photoData: capturedPhotoData,
-                sig: extractCanvasVisualSignature(canvas),
-                score: 100,
-                method: `Barkod / QR: ${raw}`
-              };
-              showRecognitionPrompt(match, 100, `🏷️ Barkod / QR Kod Doğrulandı (${raw})`);
-              return;
-            }
-          }
-        }
-      }
-    } catch (be) {
-      console.warn("Barkod okuma hatası:", be);
-    }
-  }
-
-  // 2. ADIM: BİYOMETRİK YÜZ VE VÜCUT VİZÖR ANALİZİ
-  canvas.width = 300;
-  canvas.height = 300;
-  const ctx = canvas.getContext('2d');
-
-  const vW = video.videoWidth;
-  const vH = video.videoHeight;
-  const cropSize = Math.min(vW, vH, 480);
-  const sx = (vW - cropSize) / 2;
-  const sy = (vH - cropSize) / 2;
-
-  ctx.drawImage(video, sx, sy, cropSize, cropSize, 0, 0, 300, 300);
-  const liveSig = extractCanvasVisualSignature(canvas);
-  const capturedPhotoData = canvas.toDataURL('image/jpeg', 0.75);
-
-  processImageBitmapForRecognition(canvas, capturedPhotoData, liveSig, isAuto);
-}
-
-function processImageBitmapForRecognition(canvas, capturedPhotoData, liveSig = null, isAuto = false) {
-  if (!liveSig) liveSig = extractCanvasVisualSignature(canvas);
-  const activeAnimals = S.a.filter(a => a.st === 'sürüde');
-  if (activeAnimals.length === 0) {
-    if (!isAuto) alert('Sürüde kayıtlı aktif hayvan bulunamadı.');
-    return;
-  }
-
-  let candidates = [];
-  activeAnimals.forEach(a => {
-    let score = 0;
-    if (Array.isArray(a.visSigs) && a.visSigs.length > 0) {
-      score = Math.max(...a.visSigs.map(sig => calculateSignatureSimilarity(liveSig, sig)));
-    } else if (a.visSig) {
-      score = calculateSignatureSimilarity(liveSig, a.visSig);
-    } else {
-      // Öğretilmiş fotoğraf imzası olmayan hayvan için tahmini skor üretme.
-      return;
-    }
-    candidates.push({ animal: a, score });
-  });
-
-  if (candidates.length === 0) {
-    if (!isAuto) alert('Kayıtlı hayvanlarda karşılaştırılabilir öğretilmiş fotoğraf bulunamadı. Küpe/QR ile bulup farklı açılardan fotoğraf öğretin. Fotoğraf benzerliği kesin kimlik doğrulaması değildir.');
-    return;
-  }
-  candidates.sort((x, y) => y.score - x.score);
-  const bestMatch = candidates[0];
-
-  if (isAuto && bestMatch.score < 80) {
-    return;
-  }
-
-  const finalScore = Math.max(0, Math.min(100, bestMatch.score));
-  HUD_SCANNED_CANDIDATE = {
-    animalId: bestMatch.animal.id,
-    photoData: capturedPhotoData,
-    sig: liveSig,
-    score: finalScore,
-    method: "Öğretilmiş fotoğraf benzerliği (kesin kimlik değildir)"
-  };
-
-  playRecognitionSound(true);
-  triggerHapticFeedback([40, 50, 80]);
-  showRecognitionPrompt(bestMatch.animal, finalScore, "Öğretilmiş Fotoğraf Benzerliği");
-}
-
-function showRecognitionPrompt(animal, score, methodTitle = "Görsel Tanı Tespiti") {
-  const container = $('hudPromptContainer');
-  if (!container) return;
-
-  const costs = computeCosts();
-  const c = costs.costMap[animal.id] || {};
-  const isMera = (animal.location || 'Mera') === 'Mera';
-
-  container.innerHTML = `
-    <div class="hud-confirm-card">
-      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px">
-        <span style="font-size:11px; font-weight:800; color:#4ade80; text-transform:uppercase; letter-spacing:0.5px">
-          🎯 ${E(methodTitle)}
-        </span>
-        <span class="badge ${score >= 90 ? 'badge-g' : (score >= 80 ? 'badge-blue' : 'badge-amber')}" style="font-size:11px">Güven: %${score}</span>
-      </div>
-
-      <div style="font-size:17px; font-weight:800; color:#ffffff; margin:4px 0; display:flex; align-items:center; gap:8px">
-        <span>Bu hayvan</span>
-        <span style="color:#4ade80; font-size:20px; text-decoration:underline">${E(animal.k)}</span>
-        <span>mi?</span>
-      </div>
-
-      <div style="font-size:11.5px; color:#cbd5e1; margin-bottom:8px">
-        ${animal.breed || 'Küçükbaş'} (${animal.cat || 'Koyun'}) · ${animal.s === 'E' ? '♂ Erkek' : '♀ Dişi'} · 
-        Son Tartı: <b>${c.latestWeight ? c.latestWeight + ' kg' : 'Tartı yok'}</b> · 
-        Konum: <b>${isMera ? '🏔️ Dağ Merası' : '🏡 Besi'}</b>
-      </div>
-
-      <!-- ANA ONAY VE ÖĞRETME BUTONLARI -->
-      <div style="display:flex; gap:6px; margin-bottom:8px">
-        <button class="btn btn-primary" style="flex:1.4; font-weight:800; padding:10px; font-size:13px" onclick="confirmIdentifiedAnimal(${animal.id})">
-          ✅ Evet, Kartı Aç
-        </button>
-        <button class="btn btn-secondary btn-sm" style="flex:1" onclick="rejectAndTeachAnimal()">
-          ❌ Başka Hayvan Seç
-        </button>
-      </div>
-
-      <!-- KADRAJ İÇİ TEK DOKUNUŞ HIZLI AKSİYONLAR -->
-      <div style="display:grid; grid-template-columns:repeat(3, 1fr); gap:4px; border-top:1px dashed rgba(255,255,255,0.2); padding-top:6px">
-        <button class="btn btn-secondary btn-sm" onclick="quickHUDWeight(${animal.id})" title="Kameradan çıkmadan hızlı tartı ekle">
-          ⚖️ Hızlı Tart
-        </button>
-        <button class="btn btn-secondary btn-sm" onclick="quickHUDVaccine(${animal.id})" title="Kameradan çıkmadan aşı işle">
-          🩺 Hızlı Aşı
-        </button>
-        <button class="btn btn-secondary btn-sm" onclick="quickHUDLearnCurrentAngle(${animal.id})" title="Kameradaki bu açıyı da hafızaya ekle">
-          📸 Açıyı Kaydet
-        </button>
-      </div>
-    </div>
-  `;
-}
-
-// Kadraj içi hızlı aksiyonlar
-function quickHUDWeight(animalId) {
-  const a = S.a.find(x => x.id === animalId);
-  if (!a) return;
-  const kg = prompt(`${a.k} için canlı ağırlık (kg):`, "48.5");
-  if (kg && +kg > 0) {
-    mutate(() => {
-      S.w.push({ id: Date.now(), an: a.id, d: today(), kg: +kg });
-    });
-    playRecognitionSound(true);
-    triggerHapticFeedback([40, 60]);
-    alert(`✓ ${a.k} tartısı ${kg} kg olarak başarıyla kaydedildi!`);
-    dismissRecognitionPrompt();
-    const card = $('hudAnimalCard');
-    if (card) card.innerHTML = renderHUDAnimalCardContent();
-  }
-}
-
-function quickHUDVaccine(animalId) {
-  const a = S.a.find(x => x.id === animalId);
-  if (!a) return;
-  const med = prompt(`${a.k} için aşı/ilaç adı:`, a.lastVaccine || "Enterotoksemi (Çelerme) Aşısı");
-  if (!med) return;
-  const d = today();
-  mutate(() => {
-    a.lastVaccine = med;
-    a.lastVaccineDate = d;
-    a.lastVaccineType = "aşı";
-    if (!a.vaccines) a.vaccines = [];
-    a.vaccines.unshift({ id: Date.now(), d, t: med, c: "aşı", cost: 0, withdrawal: 14 });
-    S.t.push({ id: Date.now() + 1, d, c: 'aşı', t: `${med} (${a.k})`, an: a.id, tag: a.k, cost: 0, withdrawal: 14, x: 1, animalIds: [a.id] });
-  });
-  playRecognitionSound(true);
-  triggerHapticFeedback([40, 60]);
-  alert(`✓ ${a.k} için ${med} profil kartına kaydedildi!`);
-  dismissRecognitionPrompt();
-}
-
-function quickHUDLearnCurrentAngle(animalId) {
-  const a = S.a.find(x => x.id === animalId);
-  if (!a || !HUD_SCANNED_CANDIDATE) return;
-  mutate(() => {
-    if (!a.photo) a.photo = HUD_SCANNED_CANDIDATE.photoData;
-    if (!a.photos) a.photos = [];
-    a.photos.push({ angle: 'Vizör Canlı Açısı', img: HUD_SCANNED_CANDIDATE.photoData, d: today() });
-    if (a.photos.length > 8) a.photos.shift();
-    if (!a.visSigs) a.visSigs = a.visSig ? [a.visSig] : [];
-    a.visSigs.push(HUD_SCANNED_CANDIDATE.sig);
-    if (a.visSigs.length > 8) a.visSigs.shift();
-    a.visSig = HUD_SCANNED_CANDIDATE.sig;
-  });
-  playRecognitionSound(true);
-  alert(`✓ Harika! ${a.k} için bu açı ve renk deseni hafızaya alındı.`);
-  dismissRecognitionPrompt();
-}
-
-function confirmIdentifiedAnimal(animalId) {
-  const a = S.a.find(x => x.id === animalId);
-  if (!a) return;
-
-  if (HUD_SCANNED_CANDIDATE && HUD_SCANNED_CANDIDATE.photoData) {
-    if (!a.photo) a.photo = HUD_SCANNED_CANDIDATE.photoData;
-    if (!a.photos) a.photos = [];
-    a.photos.push({ angle: 'Canlı Tanıma', img: HUD_SCANNED_CANDIDATE.photoData, d: today() });
-    if (a.photos.length > 8) a.photos.shift();
-    if (!a.visSigs) a.visSigs = a.visSig ? [a.visSig] : [];
-    a.visSigs.push(HUD_SCANNED_CANDIDATE.sig);
-    if (a.visSigs.length > 8) a.visSigs.shift();
-    a.visSig = HUD_SCANNED_CANDIDATE.sig;
-    save();
-  }
-
-  closeCameraHUD();
-  openAnimalDetailHubModal(animalId);
-}
-
-function rejectAndTeachAnimal() {
-  const activeAnimals = S.a.filter(x => x.st === 'sürüde');
-  const container = $('hudPromptContainer');
-  if (!container) return;
-
-  container.innerHTML = `
-    <div class="hud-confirm-card" style="border-color:var(--amber)">
-      <div style="font-size:12px; font-weight:800; color:var(--amber); margin-bottom:6px">
-        🤔 Bu hayvan gerçekte hangisi?
-      </div>
-      <div style="margin-bottom:8px">
-        <select id="teachSelectAnimal" style="width:100%; padding:8px; font-size:13px; font-weight:700">
-          ${activeAnimals.map(a => `<option value="${a.id}">${a.k} (${a.cat || 'Koyun'} · ${a.breed || ''})</option>`).join('')}
-        </select>
-      </div>
-      <div style="display:flex; gap:6px">
-        <button class="btn btn-primary btn-sm" style="flex:1" onclick="executeTeachAnimalPhoto()">
-          💾 Bu Kareyi Seçilen Hayvana Öğret & Kartı Aç
-        </button>
-        <button class="btn btn-secondary btn-sm" onclick="dismissRecognitionPrompt()">Vazgeç</button>
-      </div>
-    </div>
-  `;
-}
-
-function executeTeachAnimalPhoto() {
-  const selectedId = +V('teachSelectAnimal');
-  const a = S.a.find(x => x.id === selectedId);
-  if (!a) return;
-
-  if (HUD_SCANNED_CANDIDATE && HUD_SCANNED_CANDIDATE.photoData) {
-    mutate(() => {
-      if (!a.photo) a.photo = HUD_SCANNED_CANDIDATE.photoData;
-      if (!a.photos) a.photos = [];
-      a.photos.push({ angle: 'Öğretilen Açı', img: HUD_SCANNED_CANDIDATE.photoData, d: today() });
-      if (a.photos.length > 8) a.photos.shift();
-      if (!a.visSigs) a.visSigs = a.visSig ? [a.visSig] : [];
-      a.visSigs.push(HUD_SCANNED_CANDIDATE.sig);
-      if (a.visSigs.length > 8) a.visSigs.shift();
-      a.visSig = HUD_SCANNED_CANDIDATE.sig;
-    });
-    alert(`Mükemmel! Kameradaki bu açı ${a.k} adlı hayvana öğretildi. Kamera artık bu açıyı da tanıyacaktır.`);
-  }
-
-  closeCameraHUD();
-  openAnimalDetailHubModal(a.id);
-}
-
-function dismissRecognitionPrompt() {
-  const container = $('hudPromptContainer');
-  if (container) container.innerHTML = '';
-}
-
 // ----------------------------------------------------
 // HAYVAN İŞLEM, DETAYLI GÖRÜNTÜLEME VE DOĞRUDAN DÜZENLEME (HUB)
 // ----------------------------------------------------
@@ -16850,7 +15495,7 @@ function openAnimalDetailHubModal(animalId) {
     <!-- ÇOKLU AÇI & YÜZ TANIMA GALERİSİ -->
     <div style="background:var(--card-sub); border:1px solid var(--ln); border-radius:12px; padding:12px; margin-bottom:12px">
       <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px">
-        <b style="font-size:12.5px; color:var(--primary)">📸 Çoklu Açı & Yüz Tanıma Galerisi (${(a.photos && a.photos.length) || (a.photo ? 1 : 0)} Açı Kayıtlı)</b>
+        <b style="font-size:12.5px; color:var(--primary)">📸 Fotoğraf Galerisi (${(a.photos && a.photos.length) || (a.photo ? 1 : 0)} Açı Kayıtlı)</b>
         
       </div>
       <div style="display:flex; gap:6px; flex-wrap:wrap; margin-bottom:8px">
@@ -17265,7 +15910,6 @@ function triggerAnimalPhotoCapture(animalId, angleName = 'Ön Cephe') {
         const ctx = c.getContext('2d');
         ctx.drawImage(img, 0, 0, 300, 300);
         const dataUrl = c.toDataURL('image/jpeg', 0.75);
-        const sig = extractCanvasVisualSignature(c);
         const a = S.a.find(x => x.id === animalId);
         if (a) {
           mutate(() => {
@@ -17273,12 +15917,8 @@ function triggerAnimalPhotoCapture(animalId, angleName = 'Ön Cephe') {
             if (!a.photos) a.photos = [];
             a.photos.push({ angle: angleName, img: dataUrl, d: today() });
             if (a.photos.length > 8) a.photos.shift();
-            if (!a.visSigs) a.visSigs = a.visSig ? [a.visSig] : [];
-            a.visSigs.push(sig);
-            if (a.visSigs.length > 8) a.visSigs.shift();
-            a.visSig = sig;
           });
-          alert(`${a.k} için "${angleName}" açısı hafızaya alındı! Hayvan artık bu açıdan da tanınacaktır.`);
+          alert(`${a.k} için "${angleName}" fotoğrafı kaydedildi.`);
           openAnimalDetailHubModal(a.id);
         }
       };
@@ -17288,283 +15928,6 @@ function triggerAnimalPhotoCapture(animalId, angleName = 'Ön Cephe') {
   };
   input.click();
 }
-
-function renderHUDAnimalCardContent() {
-  const a = S.a.find(x => x.id === HUD_ACTIVE_ANIMAL_ID);
-  if (!a) {
-    return `<div style="text-align:center; padding:10px; color:#94a3b8">Odaklanan hayvan bulunamadı. Lütfen listeden seçin.</div>`;
-  }
-
-  const costs = computeCosts();
-  const c = costs.costMap[a.id] || {};
-  const isVirtual = String(a.k).startsWith('SANAL-') || String(a.k).startsWith('GEÇİCİ-') || a.isVirtual;
-  const isMera = (a.location || 'Mera') === 'Mera';
-
-  return `
-    <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:8px">
-      <div>
-        <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap">
-          <b style="font-size:17px; color:#4ade80">${E(a.k)}</b>
-          <span class="badge ${a.s === 'E' ? 'badge-b' : 'badge-purple'}">${a.s === 'E' ? '♂ Erkek' : '♀ Dişi'}</span>
-          <span class="badge badge-mut">${E(a.cat || 'Koyun')}</span>
-          <span class="badge ${isMera ? 'badge-g' : 'badge-amber'}">${isMera ? '🏔️ Dağ Merası' : '🏡 Kapalı Besi'}</span>
-          ${isVirtual ? `<span class="badge badge-r">⚠️ SANAL KÜPE</span>` : ''}
-        </div>
-        <div style="font-size:11.5px; opacity:0.85; margin-top:2px">
-          ${a.breed || 'Akkaraman'} · ${a.b ? formatAgeReadable(a.b) : 'Yaş girilmedi'} · 
-          Son Tartı: <b>${c.latestWeight ? c.latestWeight + ' kg' : 'Tartı yok'}</b> · 
-          BCS: <b>${a.bcs ? a.bcs + '/5' : '—'}</b>
-        </div>
-      </div>
-      <div style="text-align:right">
-        <div style="font-size:11px; opacity:0.8">Birikmiş Maliyet</div>
-        <b style="font-size:14px; color:#f87171">${F(c.totalCost || 0)}</b>
-      </div>
-    </div>
-
-    <!-- HUD HIZLI TEK DOKUNUŞ DÜĞMELERİ -->
-    <div class="hud-actions-grid">
-      <button class="hud-action-btn" onclick="executeHUDAction('dogurdu')">
-        <span class="btn-icon">🍼</span>
-        <span>Doğurdu</span>
-      </button>
-      <button class="hud-action-btn" onclick="executeHUDAction('besiye_al')">
-        <span class="btn-icon">🌾</span>
-        <span>${isMera ? 'Besiye Al' : 'Meraya Sal'}</span>
-      </button>
-      <button class="hud-action-btn" onclick="executeHUDAction('asi_yap')">
-        <span class="btn-icon">🩺</span>
-        <span>Aşı/İlaç</span>
-      </button>
-      <button class="hud-action-btn" onclick="executeHUDAction('tarti')">
-        <span class="btn-icon">⚖️</span>
-        <span>Tartı Gir</span>
-      </button>
-      <button class="hud-action-btn" onclick="executeHUDAction('bcs')">
-        <span class="btn-icon">📊</span>
-        <span>BCS Puanla</span>
-      </button>
-      <button class="hud-action-btn" onclick="executeHUDAction('birlestir')">
-        <span class="btn-icon">✏️</span>
-        <span>${isVirtual ? 'TÜRKVET Birleştir' : 'Küpe Değiş'}</span>
-      </button>
-      <button class="hud-action-btn" onclick="executeHUDAction('kasap_qr')">
-        <span class="btn-icon">🥩</span>
-        <span>Kasap QR</span>
-      </button>
-      <button class="hud-action-btn" onclick="executeHUDAction('sonraki')">
-        <span class="btn-icon">⏭️</span>
-        <span>Sonraki</span>
-      </button>
-    </div>
-  `;
-}
-
-function selectHUDAnimal(id) {
-  HUD_ACTIVE_ANIMAL_ID = +id;
-  const card = $('hudAnimalCard');
-  if (card) card.innerHTML = renderHUDAnimalCardContent();
-}
-
-function executeHUDAction(action) {
-  const a = S.a.find(x => x.id === HUD_ACTIVE_ANIMAL_ID);
-  if (!a) return;
-
-  if (action === 'dogurdu') {
-    closeCameraHUD();
-    openBirthModal(a.id);
-  } else if (action === 'besiye_al') {
-    const curLoc = a.location || 'Mera';
-    const nextLoc = curLoc === 'Mera' ? 'Besi' : 'Mera';
-    mutate(() => { a.location = nextLoc; });
-    alert(`${a.k} adlı hayvan ${nextLoc === 'Besi' ? '🏡 Kapalı Besi Bölmesine alındı (Yem rasyonu başladı)' : '🏔️ Dağ Merasına çıkarıldı (Yem masrafı durduruldu)'}!`);
-    const card = $('hudAnimalCard');
-    if (card) card.innerHTML = renderHUDAnimalCardContent();
-  } else if (action === 'asi_yap') {
-    const medName = prompt(`${a.k} için uygulanan aşı veya ilaç adı:`, 'Enterotoksemi (Çelerme) Aşısı');
-    if (!medName) return;
-    const medCost = +prompt('Masraf tutarı (TL, yoksa 0):', '150') || 0;
-    const withdrawal = +prompt('Et/Süt yasal arınma süresi (gün):', '14') || 0;
-    mutate(() => {
-      S.t.push({ id: Date.now(), d: today(), c: 'aşı', t: `${medName} (${a.k})`, cost: medCost, withdrawal, x: 1 });
-      if (medCost > 0) {
-        S.e.unshift({
-          id: Date.now() + 1, d: today(), c: 'Aşı / İlaç / Serum / Parazit', an: a.id,
-          ds: `${a.k} - ${medName} tedavisi`, q: 1, kg: 0, p: medCost, a: medCost, payMode: 'pesin', isSettled: true
-        });
-      }
-    });
-    alert(`${a.k} için ${medName} işlendi. ${withdrawal > 0 ? withdrawal + ' gün kesim arınma yasağı başlatıldı.' : ''}`);
-    const card = $('hudAnimalCard');
-    if (card) card.innerHTML = renderHUDAnimalCardContent();
-  } else if (action === 'tarti') {
-    const kg = prompt(`${a.k} için canlı ağırlık (kg):`, '46.5');
-    if (kg && +kg > 0) {
-      mutate(() => { S.w.push({ id: Date.now(), an: a.id, d: today(), kg: +kg }); });
-      alert(`${a.k} tartısı ${kg} kg olarak işlendi.`);
-      const card = $('hudAnimalCard');
-      if (card) card.innerHTML = renderHUDAnimalCardContent();
-    }
-  } else if (action === 'bcs') {
-    const bcs = prompt(`${a.k} Vücut Kondisyon Skoru (1=Aşırı Zayıf, 3=İdeal Damızlık, 5=Aşırı Yağlı):`, a.bcs || '3');
-    if (bcs && +bcs >= 1 && +bcs <= 5) {
-      mutate(() => { a.bcs = +bcs; });
-      alert(`${a.k} BCS skoru ${bcs}/5 olarak güncellendi.`);
-      const card = $('hudAnimalCard');
-      if (card) card.innerHTML = renderHUDAnimalCardContent();
-    }
-  } else if (action === 'birlestir') {
-    closeCameraHUD();
-    openMergeVirtualTagModal(a.id);
-  } else if (action === 'kasap_qr') {
-    closeCameraHUD();
-    openSecureButcherPortalModal(a.id);
-  } else if (action === 'sonraki') {
-    const active = S.a.filter(x => x.st === 'sürüde');
-    const idx = active.findIndex(x => x.id === HUD_ACTIVE_ANIMAL_ID);
-    const nextIdx = (idx + 1) % active.length;
-    HUD_ACTIVE_ANIMAL_ID = active[nextIdx].id;
-    const sel = $('hudManualSelect');
-    if (sel) sel.value = String(HUD_ACTIVE_ANIMAL_ID);
-    const card = $('hudAnimalCard');
-    if (card) card.innerHTML = renderHUDAnimalCardContent();
-  }
-}
-
-function addNewVirtualTagFast() {
-  const nextNum = (S.a.filter(x => String(x.k).startsWith('SANAL-')).length) + 1;
-  const tag = `SANAL-${String(nextNum).padStart(3, '0')}`;
-  mutate(() => {
-    const newAn = {
-      id: Date.now(), k: tag, s: 'D', cat: 'Kuzu', breed: 'Akkaraman', origin: 'Doğum',
-      bp: 0, bd: today(), b: today(), st: 'sürüde', location: 'Mera', isVirtual: true, n: 1
-    };
-    S.a.unshift(newAn);
-    HUD_ACTIVE_ANIMAL_ID = newAn.id;
-  });
-  alert(`Yeni geçici hayvan oluşturuldu: ${tag}`);
-  openCameraHUDModal();
-}
-
-function toggleHUDVoiceRecognition() {
-  const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
-  if (!SpeechRecognition) {
-    return alert('Tarayıcınız ses tanıma özelliğini desteklemiyor. Chrome veya Edge kullanabilirsiniz.');
-  }
-
-  if (HUD_IS_LISTENING) {
-    if (HUD_VOICE_RECOGNITION) HUD_VOICE_RECOGNITION.stop();
-    HUD_IS_LISTENING = false;
-    if ($('hudVoiceState')) $('hudVoiceState').textContent = 'Kapalı';
-    return;
-  }
-
-  HUD_VOICE_RECOGNITION = new SpeechRecognition();
-  HUD_VOICE_RECOGNITION.lang = 'tr-TR';
-  HUD_VOICE_RECOGNITION.continuous = true;
-  HUD_VOICE_RECOGNITION.interimResults = false;
-
-  HUD_VOICE_RECOGNITION.onstart = () => {
-    HUD_IS_LISTENING = true;
-    if ($('hudVoiceState')) $('hudVoiceState').textContent = '🟢 Dinliyor...';
-    setStatus('Ses tanıma devrede. "Tartı 45", "Aşı yapıldı", "Besiye al" diyebilirsiniz.');
-  };
-
-  HUD_VOICE_RECOGNITION.onresult = (ev) => {
-    const transcript = ev.results[ev.results.length - 1][0].transcript.trim().toLowerCase();
-    handleVoiceCommand(transcript);
-  };
-
-  HUD_VOICE_RECOGNITION.onerror = () => {
-    HUD_IS_LISTENING = false;
-    if ($('hudVoiceState')) $('hudVoiceState').textContent = 'Hata';
-  };
-
-  HUD_VOICE_RECOGNITION.onend = () => {
-    HUD_IS_LISTENING = false;
-    if ($('hudVoiceState')) $('hudVoiceState').textContent = 'Kapalı';
-  };
-
-  HUD_VOICE_RECOGNITION.start();
-}
-
-function handleVoiceCommand(cmd) {
-  const a = S.a.find(x => x.id === HUD_ACTIVE_ANIMAL_ID);
-  if (!a) return;
-
-  if (cmd.includes('doğur') || cmd.includes('kuzu')) {
-    executeHUDAction('dogurdu');
-  } else if (cmd.includes('besi') || cmd.includes('padok')) {
-    executeHUDAction('besiye_al');
-  } else if (cmd.includes('mera') || cmd.includes('dağ')) {
-    mutate(() => { a.location = 'Mera'; });
-    alert(`${a.k} Meraya alındı.`);
-    const card = $('hudAnimalCard'); if (card) card.innerHTML = renderHUDAnimalCardContent();
-  } else if (cmd.includes('tartı') || cmd.includes('kilo')) {
-    const num = cmd.replace(/[^0-9.]/g, '');
-    if (num && +num > 0) {
-      mutate(() => { S.w.push({ id: Date.now(), an: a.id, d: today(), kg: +num }); });
-      alert(`${a.k} tartısı sesle ${num} kg işlendi.`);
-      const card = $('hudAnimalCard'); if (card) card.innerHTML = renderHUDAnimalCardContent();
-    } else {
-      executeHUDAction('tarti');
-    }
-  } else if (cmd.includes('aşı') || cmd.includes('ilaç')) {
-    executeHUDAction('asi_yap');
-  } else if (cmd.includes('sonraki') || cmd.includes('geç')) {
-    executeHUDAction('sonraki');
-  }
-}
-
-function openMergeVirtualTagModal(animalId) {
-  const a = S.a.find(x => x.id === animalId);
-  if (!a) return;
-  const modal = $("modalContent");
-  modal.innerHTML = `
-    <div class="modal-header">
-      <div class="modal-title">✏️ Sanal Küpeyi TÜRKVET Resmi Küpesine Birleştir</div>
-      <button class="close-modal" onclick="closeModal()">✕</button>
-    </div>
-    <div style="font-size:12.5px; color:var(--tx-sec); margin-bottom:10px">
-      Geçici sanal küpe: <b>${E(a.k)}</b> (${a.breed || 'Küçükbaş'}, ${a.cat})<br>
-      
-    </div>
-    <div class="form-row">
-      ${inp('mrgOfficialTag', 'TÜRKVET Resmi Küpe Numarası *', 'text', '', 'placeholder="Örn: TR-51-987654"')}
-    </div>
-    <div style="margin-top:14px">
-      <button class="btn btn-primary" style="width:100%; padding:10px" onclick="executeMergeVirtualTag(${a.id})">
-        🔗 Küpeleri Birleştir ve Resmi Kayda Dönüştür
-      </button>
-    </div>
-  `;
-  openModal();
-}
-
-function executeMergeVirtualTag(animalId) {
-  const a = S.a.find(x => x.id === animalId);
-  if (!a) return;
-  const newTag = V('mrgOfficialTag').trim();
-  if (!newTag) return alert('Lütfen geçerli bir resmi küpe numarası girin.');
-  if (S.a.some(x => x.id !== a.id && x.k.toLowerCase() === newTag.toLowerCase())) {
-    return alert('Bu küpe numarası zaten başka bir hayvanda kayıtlı!');
-  }
-
-  const oldTag = a.k;
-  mutate(() => {
-    a.k = newTag;
-    a.isVirtual = false;
-    S.a.forEach(lamb => {
-      if (lamb.m === oldTag) lamb.m = newTag;
-      if (lamb.f === oldTag) lamb.f = newTag;
-    });
-  });
-
-  closeModal();
-  alert(`Harika! ${oldTag} sanal küpesi başarıyla ${newTag} TÜRKVET resmi küpesine birleştirildi.`);
-  renderApp();
-}
-
 
 function printButcherReceipt() {
   document.body.classList.add("printing-modal");
@@ -17775,6 +16138,1143 @@ function calcUnpaintedCohorts() {
   }
 }
 
+
+
+/* ==========================================================================
+   v4 MODÜLLERİ: BANKA & NET VARLIK · YAPAY ZEKA KAZANÇ BRİFLERİ · RAPOR & ANALİZ
+   GÜVENLİK KİLİDİ · GENEL ARAMA
+   ========================================================================== */
+
+// Türkiye takvimi için önemli satış dönemleri (Diyanet takviminden teyit edilmeli)
+const V4_SEASONS = [
+  { d: "2027-02-08", t: "Ramazan başlangıcı (yaklaşık)", note: "Kasaplık ve iftar sofrası et talebi artar." },
+  { d: "2027-05-16", t: "Kurban Bayramı 2027 (yaklaşık 1. gün)", note: "Kurbanlık erkek kuzu/koç için yılın en yüksek talebi." },
+  { d: "2028-05-05", t: "Kurban Bayramı 2028 (yaklaşık 1. gün)", note: "Bir sonraki kurbanlık sezonu." }
+];
+
+const V4_ACC_TYPES = [
+  ["vadesiz", "Vadesiz hesap"], ["vadeli", "Vadeli mevduat"], ["fon", "Fon / Para piyasası"],
+  ["doviz", "Döviz hesabı (TL karşılığı)"], ["altin", "Altın (TL karşılığı)"], ["nakit", "Elde nakit / Kasa"],
+  ["kredili", "Kredili mevduat (KMH, eksi bakiye)"]
+];
+const V4_ASSET_TYPES = [["arazi", "Arazi / Mera"], ["bina", "Ağıl / Bina"], ["arac", "Araç / Traktör"], ["ekipman", "Ekipman / Makine"], ["diger", "Diğer"]];
+
+function ensureFin() {
+  if (!S.fin || typeof S.fin !== "object" || Array.isArray(S.fin)) S.fin = {};
+  const f = S.fin;
+  ["accounts", "assets", "debts", "stmts", "history"].forEach(k => { if (!Array.isArray(f[k])) f[k] = []; });
+  if (!f.settings || typeof f.settings !== "object") f.settings = {};
+  const st = f.settings;
+  if (st.inflation === undefined) st.inflation = 30;      // yıllık % (kullanıcı güncellemeli)
+  if (st.depositRate === undefined) st.depositRate = 38;  // yıllık brüt mevduat %
+  if (st.cardRate === undefined) st.cardRate = 4.25;      // aylık kart akdi faizi %
+  if (st.qurbanPremium === undefined) st.qurbanPremium = 12; // kurbanlık kg prim %
+  if (!st.updated) st.updated = "";
+  return f;
+}
+
+const v4id = () => Date.now() + Math.floor(Math.random() * 9999);
+const v4num = v => {
+  if (typeof v === "number") return v;
+  let s = String(v ?? "").trim().replace(/[₺TLtl\s]/g, "");
+  if (!s) return 0;
+  let neg = false;
+  if (/^\(.*\)$/.test(s)) { neg = true; s = s.slice(1, -1); }
+  if (s.endsWith("-")) { neg = true; s = s.slice(0, -1); }
+  if (s.includes(",") && s.includes(".")) {
+    if (s.lastIndexOf(",") > s.lastIndexOf(".")) s = s.replace(/\./g, "").replace(",", ".");
+    else s = s.replace(/,/g, "");
+  } else if (s.includes(",")) {
+    s = s.replace(",", ".");
+  } else if ((s.match(/\./g) || []).length > 1) {
+    s = s.replace(/\./g, "");
+  }
+  const n = parseFloat(s);
+  return isNaN(n) ? 0 : (neg ? -Math.abs(n) : n);
+};
+const v4date = v => {
+  if (v === undefined || v === null || v === "") return "";
+  if (typeof v === "number" && v > 20000 && v < 80000) { // Excel seri tarih
+    const d = new Date(Math.round((v - 25569) * 864e5));
+    return iso(new Date(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate()));
+  }
+  const s = String(v).trim();
+  let m = s.match(/^(\d{4})-(\d{1,2})-(\d{1,2})/);
+  if (m) return `${m[1]}-${p2(m[2])}-${p2(m[3])}`;
+  m = s.match(/^(\d{1,2})[./-](\d{1,2})[./-](\d{2,4})/);
+  if (m) { const y = m[3].length === 2 ? "20" + m[3] : m[3]; return `${y}-${p2(m[2])}-${p2(m[1])}`; }
+  return "";
+};
+
+/* ---------------------------- HESAPLAMA MOTORU ---------------------------- */
+function v4CardOutstanding(c) {
+  const spend = +c.monthlySpend || 0;
+  const start = (c.periodMonth || "0000-00") + "-01";
+  const paid = (S.financePayments || []).filter(p => p.type === "card" && p.refId === c.id && (p.date || "") >= start)
+    .reduce((s, p) => s + (+p.amount || 0), 0);
+  return Math.max(0, spend - paid);
+}
+
+function v4FeedStockValue() {
+  return (S.feeds || []).reduce((s, f) => s + (+f.stockKg || 0) * (+f.costPerKg || 0), 0);
+}
+
+function v4NetWorth() {
+  const f = ensureFin();
+  const costs = computeCosts();
+  const stats = getFinancialStats(S.e);
+  const liquidAcc = f.accounts.filter(a => a.type !== "kredili");
+  const kmh = f.accounts.filter(a => a.type === "kredili");
+  const cashFromLedger = !f.accounts.length;
+  const cash = cashFromLedger ? (stats.cashNet || 0) : liquidAcc.reduce((s, a) => s + (+a.balance || 0), 0);
+  const flock = costs.flockEstimatedValue || 0;
+  const feed = v4FeedStockValue();
+  const recv = stats.receivables || 0;
+  const other = f.assets.reduce((s, a) => s + (+a.value || 0), 0);
+  const loans = (S.bankLoans || []).reduce((s, l) => s + (+l.balance || 0), 0);
+  const ledgerLoan = (S.bankLoans || []).length ? 0 : Math.max(0, getLoanBalance());
+  const cards = (S.creditCards || []).reduce((s, c) => s + v4CardOutstanding(c), 0);
+  const kmhDebt = kmh.reduce((s, a) => s + Math.abs(+a.balance || 0), 0);
+  const payables = stats.payables || 0;
+  const otherDebt = f.debts.filter(d => !d.paid).reduce((s, d) => s + (+d.amount || 0), 0);
+  const assets = cash + flock + feed + recv + other;
+  const debts = loans + ledgerLoan + cards + kmhDebt + payables + otherDebt;
+  const next30 = addDays(today(), 30);
+  const upcoming = [
+    ...(S.bankLoans || []).filter(l => l.nextDue && l.nextDue <= next30 && (+l.balance || 0) > 0).map(l => ({ d: l.nextDue, t: `${l.bank || ""} ${l.name || "Kredi"} taksiti`, a: +l.installment || 0 })),
+    ...(S.creditCards || []).filter(c => c.dueDate && c.dueDate <= next30 && v4CardOutstanding(c) > 0).map(c => ({ d: c.dueDate, t: `${c.bank || ""} ${c.name || "Kart"} son ödeme`, a: v4CardOutstanding(c) })),
+    ...f.debts.filter(d => !d.paid && d.dueDate && d.dueDate <= next30).map(d => ({ d: d.dueDate, t: `${d.creditor || d.name} borcu`, a: +d.amount || 0 })),
+    ...S.e.filter(x => kind(x.c) === "gider" && x.payMode === "vadeli" && !x.isSettled && x.dueDate && x.dueDate <= next30).map(x => ({ d: x.dueDate, t: `${x.cariName || x.c} vadeli ödeme`, a: getEntryRemaining(x) }))
+  ].sort((a, b) => a.d.localeCompare(b.d));
+  return { cashFromLedger, cash, flock, feed, recv, other, loans, ledgerLoan, cards, kmhDebt, payables, otherDebt, assets, debts, net: assets - debts, upcoming, costs, stats };
+}
+
+function v4Snapshot(nw) {
+  const f = ensureFin();
+  const td = today();
+  const last = f.history[f.history.length - 1];
+  const row = { d: td, net: Math.round(nw.net), assets: Math.round(nw.assets), debts: Math.round(nw.debts), cash: Math.round(nw.cash) };
+  if (last && last.d === td) {
+    if (last.net === row.net && last.assets === row.assets && last.debts === row.debts) return;
+    Object.assign(last, row);
+  } else {
+    f.history.push(row);
+    if (f.history.length > 500) f.history.shift();
+  }
+  save();
+}
+
+/* ------------------------------ GRAFİKLER (SVG) ---------------------------- */
+function v4LineChart(points, opts = {}) {
+  const W = 640, H = opts.h || 200, P = { l: 56, r: 12, t: 12, b: 26 };
+  if (points.length < 2) return `<div class="v4-note">Grafik, en az iki farklı günün verisi oluşunca çizilir${points.length ? " (şu an: " + F(points[0].y) + ")" : ""}.</div>`;
+  const ys = points.map(p => p.y);
+  let min = Math.min(...ys), max = Math.max(...ys);
+  if (min === max) { min -= 1; max += 1; }
+  const pad = (max - min) * 0.08; min -= pad; max += pad;
+  const x = i => P.l + (points.length === 1 ? (W - P.l - P.r) / 2 : i * (W - P.l - P.r) / (points.length - 1));
+  const y = v => P.t + (H - P.t - P.b) * (1 - (v - min) / (max - min));
+  const path = points.map((p, i) => `${i ? "L" : "M"}${x(i).toFixed(1)},${y(p.y).toFixed(1)}`).join(" ");
+  const ticks = [0, 0.5, 1].map(t => min + (max - min) * t);
+  const step = Math.max(1, Math.ceil(points.length / 6));
+  return `<svg class="v4-chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="${E(opts.label || "Grafik")}">
+    ${ticks.map(t => `<line x1="${P.l}" x2="${W - P.r}" y1="${y(t)}" y2="${y(t)}" stroke="var(--ln)"/><text x="${P.l - 6}" y="${y(t) + 4}" text-anchor="end">${v4short(t)}</text>`).join("")}
+    ${min < 0 && max > 0 ? `<line x1="${P.l}" x2="${W - P.r}" y1="${y(0)}" y2="${y(0)}" stroke="var(--mut)" stroke-dasharray="3 3"/>` : ""}
+    <path d="${path}" fill="none" stroke="${opts.color || "var(--primary)"}" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+    ${points.map((p, i) => `<circle cx="${x(i)}" cy="${y(p.y)}" r="3" fill="${opts.color || "var(--primary)"}"><title>${E(p.x)}: ${F(p.y)}</title></circle>`).join("")}
+    ${points.map((p, i) => (i % step === 0 || i === points.length - 1) ? `<text x="${x(i)}" y="${H - 6}" text-anchor="middle">${E(p.x)}</text>` : "").join("")}
+  </svg>`;
+}
+
+function v4short(n) {
+  const a = Math.abs(n);
+  if (a >= 1e6) return (n / 1e6).toLocaleString("tr-TR", { maximumFractionDigits: 1 }) + " Mn";
+  if (a >= 1e3) return (n / 1e3).toLocaleString("tr-TR", { maximumFractionDigits: 0 }) + " B";
+  return Math.round(n).toLocaleString("tr-TR");
+}
+
+function v4BarChart(rows, series, opts = {}) {
+  const W = 640, H = opts.h || 220, P = { l: 56, r: 10, t: 10, b: 28 };
+  if (!rows.length) return `<div class="v4-note">Grafik için veri yok.</div>`;
+  const max = Math.max(1, ...rows.flatMap(r => series.map(s => r[s.k] || 0)));
+  const bw = (W - P.l - P.r) / rows.length;
+  const inner = Math.min(22, (bw - 6) / series.length);
+  const y = v => P.t + (H - P.t - P.b) * (1 - v / max);
+  const ticks = [0, 0.5, 1].map(t => max * t);
+  return `<svg class="v4-chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="${E(opts.label || "Grafik")}">
+    ${ticks.map(t => `<line x1="${P.l}" x2="${W - P.r}" y1="${y(t)}" y2="${y(t)}" stroke="var(--ln)"/><text x="${P.l - 6}" y="${y(t) + 4}" text-anchor="end">${v4short(t)}</text>`).join("")}
+    ${rows.map((r, i) => {
+      const cx = P.l + i * bw + bw / 2;
+      const start = cx - (inner * series.length) / 2;
+      return series.map((s, j) => {
+        const v = r[s.k] || 0;
+        return `<rect x="${(start + j * inner).toFixed(1)}" y="${y(v).toFixed(1)}" width="${(inner - 2).toFixed(1)}" height="${(H - P.b - y(v)).toFixed(1)}" rx="3" fill="${s.c}"><title>${E(r.label)} · ${E(s.n)}: ${F(v)}</title></rect>`;
+      }).join("") + `<text x="${cx}" y="${H - 8}" text-anchor="middle">${E(r.label)}</text>`;
+    }).join("")}
+  </svg>
+  <div class="v4-legend">${series.map(s => `<span><i style="background:${s.c}"></i>${E(s.n)}</span>`).join("")}</div>`;
+}
+
+/* ------------------------ EKRAN: BANKA & NET VARLIK ------------------------ */
+function viewNetWorth() {
+  const f = ensureFin();
+  const nw = v4NetWorth();
+  v4Snapshot(nw);
+  const hist = f.history.slice(-60).map(h => ({ x: h.d.slice(5).split("-").reverse().join("."), y: h.net }));
+  const prev = f.history.length > 1 ? f.history[Math.max(0, f.history.length - 31)] : null;
+  const delta = prev ? nw.net - prev.net : 0;
+  const line = (label, val, sub, cls = "") => `<div class="v4-row"><div><div class="n">${label}</div>${sub ? `<div class="m">${sub}</div>` : ""}</div><div class="v4-amt ${cls}">${F(val)}</div></div>`;
+  const accTypeName = t => (V4_ACC_TYPES.find(x => x[0] === t) || [t, t])[1];
+
+  return `
+  <div class="v4-hero">
+    <div style="font-size:12px;font-weight:700;opacity:.85;letter-spacing:.5px">GÜNCEL NET VARLIK (ÖZKAYNAK)</div>
+    <div class="big">${F(nw.net)}</div>
+    <div class="row">
+      <span>Toplam varlık <b>${F(nw.assets)}</b></span>
+      <span>Toplam borç <b>${F(nw.debts)}</b></span>
+      ${prev ? `<span>Son kayda göre <b>${delta >= 0 ? "▲" : "▼"} ${F(Math.abs(delta))}</b> (${E(prev.d)})</span>` : ""}
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title"><span>📈 Net varlık seyri</span><span class="badge badge-mut">Her açılışta otomatik kayıt</span></div>
+    ${v4LineChart(hist, { label: "Net varlık seyri", color: "#0e7490" })}
+  </div>
+
+  <div class="v4-2col">
+    <div class="card" style="margin:0">
+      <div class="card-title"><span>🟢 Varlıklar</span><b class="tx-green">${F(nw.assets)}</b></div>
+      ${line(nw.cashFromLedger ? "Kasa (defterdeki peşin giriş-çıkış farkı)" : "Banka hesapları ve nakit", nw.cash, nw.cashFromLedger ? "Banka hesabı ekleyince gerçek bakiyeler kullanılır" : `${f.accounts.filter(a => a.type !== "kredili").length} hesap`)}
+      ${line("Sürü piyasa değeri", nw.flock, `${N(nw.costs.totalActiveHeadCount)} baş · canlı kg fiyatı ${F(S.fp)}`)}
+      ${line("Yem stok değeri", nw.feed, `${(S.feeds || []).length} çeşit yem`)}
+      ${line("Alacaklar (veresiye satışlar)", nw.recv, "Tahsil edilmemiş vadeli satışlar")}
+      ${line("Diğer varlıklar", nw.other, "Arazi, araç, ekipman")}
+    </div>
+    <div class="card" style="margin:0">
+      <div class="card-title"><span>🔴 Borçlar</span><b class="tx-red">${F(nw.debts)}</b></div>
+      ${line("Banka kredileri", nw.loans + nw.ledgerLoan, `${(S.bankLoans || []).length} kredi`)}
+      ${line("Kredi kartı borcu", nw.cards, `${(S.creditCards || []).length} kart`)}
+      ${line("Kredili mevduat (KMH)", nw.kmhDebt, "")}
+      ${line("Veresiye borçlar (cari)", nw.payables, "Ödenmemiş vadeli alımlar")}
+      ${line("Diğer borçlar", nw.otherDebt, "Şahıs, kooperatif, senet vb.")}
+      <div style="margin-top:8px;font-size:12px"><a href="javascript:void(0)" onclick="switchTab(15)">Kart ve kredileri düzenle →</a></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title"><span>📅 Önümüzdeki 30 günün ödemeleri</span><b>${F(nw.upcoming.reduce((s, u) => s + u.a, 0))}</b></div>
+    ${nw.upcoming.length ? nw.upcoming.map(u => `<div class="v4-row"><div><div class="n">${E(u.t)}</div><div class="m">${E(u.d)} · ${daysBetween(today(), u.d) < 0 ? `<b class="tx-red">${-daysBetween(today(), u.d)} gün gecikmiş</b>` : `${daysBetween(today(), u.d)} gün kaldı`}</div></div><div class="v4-amt tx-red">${F(u.a)}</div></div>`).join("") : `<div class="v4-note">30 gün içinde kayıtlı ödeme yok.</div>`}
+    ${nw.upcoming.length && nw.cash < nw.upcoming.reduce((s, u) => s + u.a, 0) ? `<div class="v4-note" style="margin-top:8px;border-color:var(--r)">⚠️ Hesaplardaki nakit (${F(nw.cash)}) yaklaşan ödemeleri karşılamıyor. Tahsilat veya satış planı yapın.</div>` : ""}
+  </div>
+
+  <div class="card">
+    <div class="card-title"><span>🏦 Banka hesapları</span><button class="btn btn-primary btn-sm" onclick="v4OpenAccount()">＋ Hesap ekle</button></div>
+    ${f.accounts.length ? f.accounts.map(a => `<div class="v4-row">
+        <div><div class="n">${E(a.bank)} · ${E(a.name || accTypeName(a.type))}</div><div class="m">${E(accTypeName(a.type))}${a.rate ? ` · %${E(a.rate)} yıllık` : ""} · güncelleme: ${E(a.updated || "-")}</div></div>
+        <div style="text-align:right"><div class="v4-amt ${a.type === "kredili" ? "tx-red" : ""}">${F(a.balance)}</div>
+        <div style="display:flex;gap:4px;justify-content:flex-end;margin-top:4px">
+          <button class="btn btn-secondary btn-sm" onclick="v4QuickBalance(${a.id})">Bakiye</button>
+          <button class="btn btn-secondary btn-sm" onclick="v4OpenImport(${a.id})">Ekstre</button>
+          <button class="btn btn-secondary btn-sm" onclick="v4OpenAccount(${a.id})">✎</button>
+        </div></div></div>`).join("") : `<div class="v4-note">Henüz hesap yok. Mobil bankanızdaki hesapları ve bakiyelerini ekleyin; ekstre içe aktararak hareketleri kasaya işleyebilirsiniz.</div>`}
+  </div>
+
+  <div class="v4-2col">
+    <div class="card" style="margin:0">
+      <div class="card-title"><span>🚜 Diğer varlıklar</span><button class="btn btn-primary btn-sm" onclick="v4OpenAsset()">＋ Ekle</button></div>
+      ${f.assets.length ? f.assets.map(a => `<div class="v4-row"><div><div class="n">${E(a.name)}</div><div class="m">${E((V4_ASSET_TYPES.find(x => x[0] === a.type) || ["", "Diğer"])[1])}${a.note ? " · " + E(a.note) : ""}</div></div><div style="display:flex;gap:6px;align-items:center"><span class="v4-amt">${F(a.value)}</span><button class="btn btn-secondary btn-sm" onclick="v4OpenAsset(${a.id})">✎</button></div></div>`).join("") : `<div class="v4-note">Arazi, ağıl, traktör gibi kalemleri güncel piyasa değeriyle ekleyin.</div>`}
+    </div>
+    <div class="card" style="margin:0">
+      <div class="card-title"><span>📝 Diğer borçlar</span><button class="btn btn-primary btn-sm" onclick="v4OpenDebt()">＋ Ekle</button></div>
+      ${f.debts.length ? f.debts.map(d => `<div class="v4-row" style="${d.paid ? "opacity:.5" : ""}"><div><div class="n">${E(d.creditor || d.name)}</div><div class="m">${d.dueDate ? "Vade " + E(d.dueDate) : "Vadesiz"}${d.paid ? " · ödendi" : ""}${d.note ? " · " + E(d.note) : ""}</div></div><div style="display:flex;gap:6px;align-items:center"><span class="v4-amt tx-red">${F(d.amount)}</span><button class="btn btn-secondary btn-sm" onclick="v4OpenDebt(${d.id})">✎</button></div></div>`).join("") : `<div class="v4-note">Şahıslara, kooperatife veya senetle olan borçları buraya yazın.</div>`}
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title"><span>🔌 Bankalara otomatik bağlantı hakkında</span></div>
+    <div class="v4-note">
+      <b>Bu uygulama bankanıza şifrenizle bağlanmaz ve hiçbir zaman banka şifrenizi istemez.</b> Türkiye'de hesap bilgisine otomatik erişim, TCMB lisanslı ödeme kuruluşları ve bankalar üzerinden <b>açık bankacılık (Hesap Bilgisi Hizmeti)</b> ile, sizin bankanızda vereceğiniz onayla yapılabilir. Tek bir HTML dosyası bu lisansı taşıyamaz ve güvenli bir sunucu olmadan bu bağlantıyı kuramaz.<br><br>
+      <b>Bugün kullanabileceğiniz en hızlı yol:</b>
+      <ol style="margin:6px 0 0;padding-left:18px">
+        <li>Mobil bankanızdan hesap hareketlerini <b>Excel (.xlsx) veya CSV</b> olarak indirin (genelde "Hesap Hareketleri → Paylaş/Dışa Aktar").</li>
+        <li>Burada hesabın yanındaki <b>Ekstre</b> düğmesiyle dosyayı yükleyin ya da tabloyu kopyalayıp yapıştırın. Uygulama tarih, tutar ve açıklamayı tanır, kategoriyi tahmin eder, aynı hareketi iki kez işlemez.</li>
+        <li>Birden çok bankanız varsa, ana bankanızın mobil uygulamasındaki <b>"Diğer banka hesaplarım / açık bankacılık"</b> ekranından tüm bakiyeleri tek yerde görüp burada <b>Bakiye</b> düğmesiyle güncelleyebilirsiniz.</li>
+      </ol>
+      İleride tam otomatik bağlantı isterseniz: lisanslı bir açık bankacılık sağlayıcısının API'si ve onunla konuşan küçük bir sunucu gerekir. Bu dosyadaki veri yapısı buna hazırdır.
+    </div>
+  </div>`;
+}
+
+function v4OpenAccount(id = null) {
+  const f = ensureFin();
+  const a = f.accounts.find(x => x.id === id) || { bank: "", name: "", type: "vadesiz", balance: "", rate: "", note: "" };
+  $("modalContent").innerHTML = `
+    <div class="modal-header"><div class="modal-title">🏦 ${id ? "Hesabı düzenle" : "Banka hesabı ekle"}</div><button class="close-modal" onclick="closeModal()">✕</button></div>
+    <div class="form-row">${inp("v4aBank", "Banka *", "text", a.bank, 'placeholder="Örn: Ziraat Bankası"')}${inp("v4aName", "Hesap adı", "text", a.name, 'placeholder="Örn: Çiftlik vadesiz"')}</div>
+    <div class="form-row">${sel("v4aType", "Hesap türü", optList(V4_ACC_TYPES, a.type))}${inp("v4aBal", "Güncel bakiye (TL) *", "number", a.balance, 'inputmode="decimal"')}</div>
+    <div class="form-row">${inp("v4aRate", "Yıllık faiz / getiri (%)", "number", a.rate, 'inputmode="decimal" placeholder="Vadeli/fon için"')}${inp("v4aNote", "Not", "text", a.note)}</div>
+    <div class="v4-note" style="margin-top:8px">Kart numarası, IBAN veya şifre girmeyin; bakiyeyi takip etmek için banka adı yeterli. KMH için eksi bakiyeyi pozitif sayı olarak yazın.</div>
+    <div style="display:flex;gap:8px;margin-top:12px">
+      ${id ? `<button class="btn btn-outline-danger" onclick="v4Delete('accounts',${id})">Sil</button>` : ""}
+      <button class="btn btn-primary" style="flex:1" onclick="v4SaveAccount(${id || "null"})">Kaydet</button>
+    </div>`;
+  openModal();
+}
+function v4SaveAccount(id) {
+  const bank = V("v4aBank").trim();
+  if (!bank) return alert("Banka adını girin.");
+  const f = ensureFin();
+  const obj = { bank, name: V("v4aName").trim(), type: V("v4aType"), balance: Math.abs(+V("v4aBal") || 0) * (V("v4aType") === "kredili" ? 1 : Math.sign(+V("v4aBal") || 1)), rate: V("v4aRate"), note: V("v4aNote").trim(), updated: today() };
+  mutate(() => {
+    const old = f.accounts.find(x => x.id === id);
+    if (old) Object.assign(old, obj); else f.accounts.push({ id: v4id(), ...obj });
+  });
+  closeModal();
+  setStatus("Banka hesabı kaydedildi.");
+}
+function v4QuickBalance(id) {
+  const a = ensureFin().accounts.find(x => x.id === id);
+  if (!a) return;
+  const v = prompt(`${a.bank} ${a.name || ""}\nGüncel bakiye (TL):`, a.balance);
+  if (v === null) return;
+  mutate(() => { a.balance = v4num(v); a.updated = today(); });
+  setStatus("Bakiye güncellendi.");
+}
+function v4OpenAsset(id = null) {
+  const a = ensureFin().assets.find(x => x.id === id) || { name: "", type: "arac", value: "", note: "" };
+  $("modalContent").innerHTML = `
+    <div class="modal-header"><div class="modal-title">🚜 ${id ? "Varlığı düzenle" : "Varlık ekle"}</div><button class="close-modal" onclick="closeModal()">✕</button></div>
+    <div class="form-row">${inp("v4sName", "Adı *", "text", a.name, 'placeholder="Örn: Traktör"')}${sel("v4sType", "Türü", optList(V4_ASSET_TYPES, a.type))}</div>
+    <div class="form-row">${inp("v4sVal", "Güncel piyasa değeri (TL) *", "number", a.value, 'inputmode="decimal"')}${inp("v4sNote", "Not", "text", a.note)}</div>
+    <div style="display:flex;gap:8px;margin-top:12px">${id ? `<button class="btn btn-outline-danger" onclick="v4Delete('assets',${id})">Sil</button>` : ""}<button class="btn btn-primary" style="flex:1" onclick="v4SaveSimple('assets',${id || "null"})">Kaydet</button></div>`;
+  openModal();
+}
+function v4OpenDebt(id = null) {
+  const d = ensureFin().debts.find(x => x.id === id) || { creditor: "", amount: "", dueDate: "", note: "", paid: false };
+  $("modalContent").innerHTML = `
+    <div class="modal-header"><div class="modal-title">📝 ${id ? "Borcu düzenle" : "Borç ekle"}</div><button class="close-modal" onclick="closeModal()">✕</button></div>
+    <div class="form-row">${inp("v4dCred", "Alacaklı *", "text", d.creditor, 'placeholder="Örn: Kooperatif"')}${inp("v4dAmt", "Kalan tutar (TL) *", "number", d.amount, 'inputmode="decimal"')}</div>
+    <div class="form-row">${inp("v4dDue", "Vade tarihi", "date", d.dueDate)}${inp("v4dNote", "Not", "text", d.note)}</div>
+    <label style="display:flex;gap:6px;align-items:center;margin-top:8px;font-weight:normal"><input type="checkbox" id="v4dPaid" ${d.paid ? "checked" : ""}> Ödendi</label>
+    <div style="display:flex;gap:8px;margin-top:12px">${id ? `<button class="btn btn-outline-danger" onclick="v4Delete('debts',${id})">Sil</button>` : ""}<button class="btn btn-primary" style="flex:1" onclick="v4SaveSimple('debts',${id || "null"})">Kaydet</button></div>`;
+  openModal();
+}
+function v4SaveSimple(kindKey, id) {
+  const f = ensureFin();
+  let obj;
+  if (kindKey === "assets") {
+    obj = { name: V("v4sName").trim(), type: V("v4sType"), value: Math.max(0, +V("v4sVal") || 0), note: V("v4sNote").trim() };
+    if (!obj.name) return alert("Adını girin.");
+  } else {
+    obj = { creditor: V("v4dCred").trim(), amount: Math.max(0, +V("v4dAmt") || 0), dueDate: V("v4dDue"), note: V("v4dNote").trim(), paid: $("v4dPaid").checked };
+    if (!obj.creditor) return alert("Alacaklıyı girin.");
+  }
+  mutate(() => {
+    const old = f[kindKey].find(x => x.id === id);
+    if (old) Object.assign(old, obj); else f[kindKey].push({ id: v4id(), ...obj });
+  });
+  closeModal();
+}
+function v4Delete(kindKey, id) {
+  if (!confirm("Bu kayıt silinsin mi?")) return;
+  mutate(() => { S.fin[kindKey] = S.fin[kindKey].filter(x => x.id !== id); });
+  closeModal();
+}
+
+/* ------------------------ EKSTRE İÇE AKTARMA (CSV / XLSX) ------------------- */
+let V4_IMPORT = { accountId: null, rows: [] };
+
+const V4_RULES = [
+  [/yem|arpa|saman|yonca|silaj|kepek|küspe|kuspe|premiks|mısır|misir|fabrika/i, "Yem - Kesif / Fabrika yemi"],
+  [/veteriner|vet\.|eczane|ilaç|ilac|aşı|asi |serum|tarım kredi koop.*ilaç/i, "Aşı / İlaç / Serum / Parazit"],
+  [/opet|shell|petrol|akaryak|bp |total|po |mazot|motorin|benzin|hgs|ogs|otoyol/i, "Nakliye / Araç / Mazot"],
+  [/elektrik|tedaş|tedas|enerjisa|ck enerji|uedaş|su idaresi|aski|iski|doğalgaz|dogalgaz/i, "Elektrik / Su / Jeneratör yakıt"],
+  [/maaş|maas|çoban|coban|işçi|isci|yevmiye|sgk|bağ-kur|bagkur/i, "Çoban ve işçilik gideri"],
+  [/faiz|komisyon|masraf|bsmv|kkdf|ücret|ucret|hesap işletim|aidat/i, "Kredi faizi / Banka masrafı"],
+  [/kira|mera|otlatma|yayla/i, "Mera / Otlatma / Yayla kirası"],
+  [/birlik|küpe|kupe|yetiştirici/i, "Küpeleme / Birlik / Sağlık aidatı"],
+  [/destek|hibe|tarım ve orman|tob |tkdk|bakanlık/i, "Tarımsal destek / hibe / küpe parası"],
+  [/kredi kartı|kredi karti|kart borcu|kart ödeme/i, "__skip"],
+  [/virman|kendi hesab|hesaplar arası/i, "__skip"]
+];
+
+function v4GuessCat(desc, amount) {
+  desc = String(desc || "").toLocaleLowerCase("tr-TR");
+  for (const [re, cat] of V4_RULES) if (re.test(desc)) {
+    if (cat === "__skip") return "__skip";
+    if (amount > 0 && kind(cat) === "gider") continue;
+    if (amount < 0 && kind(cat) === "gelir") continue;
+    return cat;
+  }
+  if (/kuzu|koyun|koç|koc|hayvan|kurban|toklu/i.test(desc)) return amount > 0 ? "Erkek kuzu satışı (canlı kg)" : "Hayvan alımı";
+  return amount > 0 ? "Diğer gelir" : "Diğer gider";
+}
+
+function v4OpenImport(accountId) {
+  const f = ensureFin();
+  if (!f.accounts.length) { alert("Önce bir banka hesabı ekleyin."); return v4OpenAccount(); }
+  V4_IMPORT = { accountId: accountId || f.accounts[0].id, rows: [] };
+  $("modalContent").style.maxWidth = "860px";
+  $("modalContent").innerHTML = `
+    <div class="modal-header"><div class="modal-title">📥 Banka ekstresi içe aktar</div><button class="close-modal" onclick="closeModal()">✕</button></div>
+    <div class="form-row">${sel("v4iAcc", "Hesap", optList(f.accounts.map(a => [a.id, `${a.bank} · ${a.name || a.type}`]), V4_IMPORT.accountId), 'onchange="V4_IMPORT.accountId=+this.value"')}
+      <div><label>Dosya (.xlsx, .csv, .txt)</label><input type="file" id="v4iFile" accept=".xlsx,.csv,.txt,.tsv" onchange="v4ReadImportFile(event)"></div></div>
+    <label style="margin-top:8px">veya mobil bankadan / Excel'den kopyaladığınız tabloyu yapıştırın</label>
+    <textarea id="v4iPaste" rows="5" style="width:100%;font-family:monospace;font-size:11.5px" placeholder="Tarih;Açıklama;Tutar;Bakiye&#10;05.12.2026;YEMCİ MAHMUT EFT;-25.000,00;140.250,00"></textarea>
+    <div style="display:flex;gap:8px;margin-top:8px;flex-wrap:wrap"><button class="btn btn-secondary" onclick="v4ParsePasted()">Tabloyu çözümle</button><span style="font-size:12px;color:var(--mut);align-self:center">Eski .xls dosyalarını Excel'de "farklı kaydet → .xlsx" yapın.</span></div>
+    <div id="v4iPreview" style="margin-top:12px"></div>`;
+  openModal();
+}
+
+async function v4ReadImportFile(e) {
+  const file = e.target.files[0];
+  if (!file) return;
+  try {
+    let table;
+    if (/\.xlsx$/i.test(file.name)) table = await v4ParseXlsx(await file.arrayBuffer());
+    else {
+      const buf = await file.arrayBuffer();
+      let text = new TextDecoder("utf-8").decode(buf);
+      if (text.includes("�")) text = new TextDecoder("windows-1254").decode(buf);
+      table = v4ParseDelimited(text);
+    }
+    v4BuildImportRows(table);
+  } catch (err) {
+    $("v4iPreview").innerHTML = `<div class="v4-note" style="border-color:var(--r)">Dosya okunamadı: ${E(err.message)}. Tabloyu kopyalayıp yapıştırmayı deneyin.</div>`;
+  }
+}
+function v4ParsePasted() { v4BuildImportRows(v4ParseDelimited(V("v4iPaste"))); }
+
+function v4ParseDelimited(text) {
+  const lines = String(text || "").replace(/\r/g, "").split("\n").filter(l => l.trim());
+  if (!lines.length) return [];
+  const sample = lines.slice(0, 10).join("\n");
+  const delim = ["\t", ";", ","].map(d => [d, (sample.match(new RegExp(d === "\t" ? "\t" : d, "g")) || []).length]).sort((a, b) => b[1] - a[1])[0][0];
+  return lines.map(line => {
+    const out = []; let cur = "", q = false;
+    for (let i = 0; i < line.length; i++) {
+      const ch = line[i];
+      if (ch === '"') { if (q && line[i + 1] === '"') { cur += '"'; i++; } else q = !q; }
+      else if (ch === delim && !q) { out.push(cur); cur = ""; }
+      else cur += ch;
+    }
+    out.push(cur);
+    return out.map(s => s.trim());
+  });
+}
+
+// Minimal XLSX okuyucu: tarayıcının yerleşik sıkıştırma çözücüsüyle (harici kütüphane yok)
+async function v4ParseXlsx(buf) {
+  if (typeof DecompressionStream === "undefined") throw new Error("Tarayıcınız .xlsx okumayı desteklemiyor; CSV kullanın");
+  const dv = new DataView(buf), u8 = new Uint8Array(buf);
+  let eocd = -1;
+  for (let i = u8.length - 22; i >= Math.max(0, u8.length - 70000); i--) if (dv.getUint32(i, true) === 0x06054b50) { eocd = i; break; }
+  if (eocd < 0) throw new Error("Geçerli bir xlsx değil");
+  const count = dv.getUint16(eocd + 10, true);
+  let p = dv.getUint32(eocd + 16, true);
+  const files = {};
+  for (let i = 0; i < count; i++) {
+    const method = dv.getUint16(p + 10, true), csize = dv.getUint32(p + 20, true);
+    const nlen = dv.getUint16(p + 28, true), elen = dv.getUint16(p + 30, true), clen = dv.getUint16(p + 32, true);
+    const lho = dv.getUint32(p + 42, true);
+    const name = new TextDecoder().decode(u8.subarray(p + 46, p + 46 + nlen));
+    files[name] = { method, csize, lho };
+    p += 46 + nlen + elen + clen;
+  }
+  const read = async name => {
+    const f = files[name];
+    if (!f) return null;
+    const start = f.lho + 30 + dv.getUint16(f.lho + 26, true) + dv.getUint16(f.lho + 28, true);
+    const data = u8.subarray(start, start + f.csize);
+    if (f.method === 0) return new TextDecoder().decode(data);
+    const ds = new Blob([data]).stream().pipeThrough(new DecompressionStream("deflate-raw"));
+    return await new Response(ds).text();
+  };
+  const xml = s => new DOMParser().parseFromString(s, "application/xml");
+  const shared = [];
+  const ssTxt = await read("xl/sharedStrings.xml");
+  if (ssTxt) xml(ssTxt).querySelectorAll("si").forEach(si => shared.push(Array.from(si.querySelectorAll("t")).map(t => t.textContent).join("")));
+  const sheetName = Object.keys(files).filter(n => /^xl\/worksheets\/sheet\d+\.xml$/.test(n)).sort()[0];
+  if (!sheetName) throw new Error("Sayfa bulunamadı");
+  const doc = xml(await read(sheetName));
+  const rows = [];
+  doc.querySelectorAll("sheetData row").forEach(r => {
+    const row = [];
+    r.querySelectorAll("c").forEach(c => {
+      const ref = c.getAttribute("r") || "";
+      const col = ref.replace(/\d+/g, "").split("").reduce((s, ch) => s * 26 + ch.charCodeAt(0) - 64, 0) - 1;
+      const t = c.getAttribute("t");
+      const vEl = c.querySelector("v");
+      let v = vEl ? vEl.textContent : "";
+      if (t === "s") v = shared[+v] ?? "";
+      else if (t === "inlineStr") v = Array.from(c.querySelectorAll("t")).map(x => x.textContent).join("");
+      else if (v !== "" && !isNaN(+v)) v = +v;
+      row[col >= 0 ? col : row.length] = v;
+    });
+    rows.push(Array.from(row, x => x ?? ""));
+  });
+  return rows;
+}
+
+function v4BuildImportRows(table) {
+  const box = $("v4iPreview");
+  if (!table || !table.length) { box.innerHTML = `<div class="v4-note">Tablo boş görünüyor.</div>`; return; }
+  const low = r => r.map(c => String(c).toLocaleLowerCase("tr-TR"));
+  let hi = table.findIndex(r => { const l = low(r); return l.some(c => c.includes("tarih")) && l.some(c => /tutar|borç|borc|alacak|miktar|işlem tutarı/.test(c)); });
+  let idx = { d: 0, desc: 1, amt: 2, debit: -1, credit: -1, bal: -1 };
+  if (hi >= 0) {
+    const l = low(table[hi]);
+    const find = re => l.findIndex(c => re.test(c));
+    idx.d = find(/tarih/);
+    idx.desc = find(/açıklama|aciklama|işlem|islem|detay|description/);
+    idx.amt = find(/^tutar|işlem tutarı|islem tutari|^miktar|tutar\s*\(/);
+    idx.debit = find(/^borç|^borc|çıkan|giden/);
+    idx.credit = find(/^alacak|giren|gelen/);
+    idx.bal = find(/bakiye/);
+    if (idx.desc === idx.d) idx.desc = l.findIndex((c, i) => i !== idx.d && /açıklama|aciklama/.test(c));
+  } else hi = -1;
+  const rows = [];
+  table.slice(hi + 1).forEach(r => {
+    const d = v4date(r[idx.d]);
+    if (!d) return;
+    let amount = 0;
+    if (idx.amt >= 0) amount = v4num(r[idx.amt]);
+    else if (idx.debit >= 0 || idx.credit >= 0) amount = (idx.credit >= 0 ? Math.abs(v4num(r[idx.credit])) : 0) - (idx.debit >= 0 ? Math.abs(v4num(r[idx.debit])) : 0);
+    if (!amount) return;
+    const desc = String(r[idx.desc >= 0 ? idx.desc : 1] ?? "").trim();
+    const hash = `${V4_IMPORT.accountId}|${d}|${amount.toFixed(2)}|${desc.slice(0, 40)}`;
+    const dup = ensureFin().stmts.some(s => s.hash === hash);
+    const cat = v4GuessCat(desc, amount);
+    rows.push({ d, desc, amount, bal: idx.bal >= 0 ? v4num(r[idx.bal]) : null, hash, dup, cat: cat === "__skip" ? (amount > 0 ? "Diğer gelir" : "Diğer gider") : cat, on: !dup && cat !== "__skip" });
+  });
+  V4_IMPORT.rows = rows;
+  if (!rows.length) { box.innerHTML = `<div class="v4-note">Tarih ve tutar sütunları bulunamadı. İlk satırda "Tarih", "Açıklama", "Tutar" (veya "Borç"/"Alacak") başlıkları olduğundan emin olun.</div>`; return; }
+  const catOpts = S.c.map(c => [c.n, `${c.n} (${c.k})`]);
+  const inc = rows.filter(r => r.amount > 0).reduce((s, r) => s + r.amount, 0), out = rows.filter(r => r.amount < 0).reduce((s, r) => s + r.amount, 0);
+  box.innerHTML = `
+    <div class="v4-kpis" style="margin-bottom:8px">
+      <div class="v4-kpi"><div class="l">Hareket</div><div class="v">${rows.length}</div><div class="s">${rows.filter(r => r.dup).length} tanesi daha önce aktarılmış</div></div>
+      <div class="v4-kpi"><div class="l">Giren</div><div class="v tx-green">${F(inc)}</div></div>
+      <div class="v4-kpi"><div class="l">Çıkan</div><div class="v tx-red">${F(-out)}</div></div>
+    </div>
+    <div class="table-wrap" style="max-height:46vh;overflow:auto"><table class="v4-table"><tr><th>Kasaya</th><th>Tarih</th><th>Açıklama</th><th class="r">Tutar</th><th>Kategori</th></tr>
+    ${rows.map((r, i) => `<tr style="${r.dup ? "opacity:.5" : ""}"><td><input type="checkbox" ${r.on ? "checked" : ""} onchange="V4_IMPORT.rows[${i}].on=this.checked"></td><td>${E(r.d)}</td><td style="max-width:260px">${E(r.desc)}${r.dup ? ' <span class="badge badge-mut">aktarılmış</span>' : ""}</td><td class="r ${r.amount > 0 ? "tx-green" : "tx-red"}"><b>${F2(r.amount)}</b></td>
+      <td><select style="font-size:11.5px;padding:4px;max-width:220px" onchange="V4_IMPORT.rows[${i}].cat=this.value">${optList(catOpts, r.cat)}</select></td></tr>`).join("")}
+    </table></div>
+    <label style="display:flex;gap:6px;align-items:center;margin-top:8px;font-weight:normal"><input type="checkbox" id="v4iBal" checked> Hesap bakiyesini ekstredeki son bakiyeyle güncelle${rows.some(r => r.bal !== null) ? "" : " (ekstrede bakiye sütunu yok; giren-çıkan farkı eklenecek)"}</label>
+    <div class="v4-note" style="margin-top:8px">Kredi kartı ödemesi ve kendi hesaplarınız arası virmanlar gider sayılmasın diye otomatik olarak işaretsiz gelir. Hayvanla ilgili kalemleri sonradan kasadan ilgili küpeye bağlayabilirsiniz.</div>
+    <button class="btn btn-primary" style="width:100%;margin-top:10px" onclick="v4CommitImport()">Seçilenleri kasaya işle</button>`;
+}
+
+function v4CommitImport() {
+  const f = ensureFin();
+  const acc = f.accounts.find(a => a.id === V4_IMPORT.accountId);
+  const rows = V4_IMPORT.rows;
+  const chosen = rows.filter(r => r.on && !r.dup);
+  const updBal = $("v4iBal") && $("v4iBal").checked;
+  mutate(() => {
+    chosen.forEach((r, i) => {
+      const id = Date.now() + i;
+      S.e.push({ id, d: r.d, c: r.cat, an: 0, ds: `${acc ? acc.bank + ": " : ""}${r.desc}`.slice(0, 160), q: 1, kg: 0, p: Math.abs(r.amount), a: Math.abs(r.amount), payMode: "pesin", dueDate: "", paidAmount: Math.abs(r.amount), isSettled: true, src: "banka-ekstre" });
+      f.stmts.push({ id: v4id(), accountId: V4_IMPORT.accountId, d: r.d, desc: r.desc, amount: r.amount, cat: r.cat, hash: r.hash, entryId: id });
+    });
+    rows.filter(r => !r.on && !r.dup).forEach(r => f.stmts.push({ id: v4id(), accountId: V4_IMPORT.accountId, d: r.d, desc: r.desc, amount: r.amount, cat: "", hash: r.hash, entryId: null }));
+    if (acc && updBal) {
+      const withBal = rows.filter(r => r.bal !== null).sort((a, b) => a.d.localeCompare(b.d));
+      if (withBal.length) acc.balance = withBal[withBal.length - 1].bal;
+      else acc.balance = (+acc.balance || 0) + rows.filter(r => !r.dup).reduce((s, r) => s + r.amount, 0);
+      acc.updated = today();
+    }
+    if (f.stmts.length > 5000) f.stmts = f.stmts.slice(-5000);
+  });
+  closeModal();
+  $("modalContent").style.maxWidth = "";
+  alert(`${chosen.length} hareket kasaya işlendi.${acc && updBal ? "\nHesap bakiyesi: " + F(acc.balance) : ""}`);
+}
+
+/* ------------------------- KURAL TABANLI KAZANÇ BRİFLERİ -------------------- */
+function v4BuildBriefs() {
+  const f = ensureFin();
+  const st = f.settings;
+  const nw = v4NetWorth();
+  const costs = nw.costs;
+  const td = today();
+  const out = [];
+  const active = S.a.filter(a => a.st === "sürüde");
+  const cm = costs.costMap;
+  const price = +S.fp || 0;
+  const monthlyInfl = (+st.inflation || 0) / 12 / 100;
+  const monthlyDep = (+st.depositRate || 0) / 12 / 100;
+
+  // 1) Kurbanlık zamanlaması
+  const nextQurban = V4_SEASONS.find(s => s.t.includes("Kurban") && s.d > td);
+  if (nextQurban) {
+    const days = daysBetween(td, nextQurban.d);
+    const males = active.filter(a => a.s === "E" && cm[a.id] && cm[a.id].latestWeight > 0);
+    if (males.length && price > 0) {
+      let gainSum = 0, n = 0, projW = 0;
+      males.forEach(a => {
+        const c = cm[a.id];
+        const adg = Math.max(0, Math.min(400, c.dailyWeightGain || 180)) / 1000; // kg/gün
+        const w = c.latestWeight + adg * days;
+        const sellNow = c.latestWeight * price;
+        const sellQurban = w * price * (1 + st.qurbanPremium / 100);
+        const keepCost = (c.dailyCostPerHead || costs.dailyOverheadRate || 0) * days;
+        gainSum += (sellQurban - sellNow - keepCost) * (c.n || 1);
+        projW += w; n++;
+      });
+      out.push({
+        p: gainSum > 0 ? "firsat" : "orta", icon: "🐏", impact: gainSum,
+        t: `Kurbanlık planı: ${nextQurban.t} için ${days} gün var`,
+        body: `${n} erkek hayvanın şu anki ağırlık ve günlük artış hızıyla bayrama ortalama <b>${Math.round(projW / n)} kg</b> olması bekleniyor. Bugün satmak yerine kurbanlıkta (%${st.qurbanPremium} kg primiyle) satmanın, bekleme maliyeti düşüldükten sonra tahmini farkı <b>${F(gainSum)}</b>.`,
+        acts: gainSum > 0
+          ? ["Erkekleri ayrı padokta kurbanlık rasyonuna alın; 2 haftada bir tartın.", "Bayramdan 6-8 hafta önce kurbanlık ilanlarına ve toplu alıcılara (vakıf, dernek, şirket) teklif verin.", "Kaporalı ön satışla nakit akışını erkenden garantileyin."]
+          : ["Bekleme maliyeti primi yiyor. Hedef kiloya ulaşanları şimdi satıp yerine daha genç ve ucuz kuzu almayı değerlendirin."]
+      });
+    }
+  }
+
+  // 2) Başa baş fiyat
+  if (costs.avgCostPerKg > 0 && price > 0) {
+    const margin = price - costs.avgCostPerKg;
+    const totalKg = costs.totalActiveLiveWeight || 0;
+    const lastW = (S.w || []).map(w => w.d).filter(Boolean).sort().pop();
+    const wAge = lastW ? daysBetween(lastW, td) : null;
+    out.push({
+      p: margin < 0 ? "yuksek" : "firsat", icon: "⚖️", impact: margin * totalKg,
+      t: margin < 0 ? "Sürü şu an zararda: maliyet satış fiyatının üstünde" : "Kg başına kâr marjınız",
+      body: `Canlı kg maliyetiniz <b>${F2(costs.avgCostPerKg)}</b>, kayıtlı satış fiyatı <b>${F(price)}</b>. Kg başına marj <b class="${margin < 0 ? "tx-red" : "tx-green"}">${F2(margin)}</b>; tartılı ${N(Math.round(totalKg))} kg canlı ağırlıkta toplam <b>${F(margin * totalKg)}</b>.`,
+      acts: (wAge !== null && wAge > 30 ? [`Son tartı ${wAge} gün önce (${lastW}). Hayvanlar o tarihten beri kilo aldı; güncel tartı yapınca kg maliyeti düşecek ve bu hesap netleşecek.`] : []).concat(margin < 0
+        ? ["Yem maliyetini düşürün (aşağıdaki yem brifine bakın).", "Canlı satış yerine karkas/parça satışını, kasap ya da doğrudan tüketiciye satışı fiyatlayın.", "Ayarlardaki canlı kg fiyatını güncel pazar fiyatıyla güncelleyin."]
+        : ["Kâr marjı pozitifken hedef kiloya ulaşanları bekletmeyin; her gün maliyet ekler."])
+    });
+  }
+
+  // 3) Yem verimliliği
+  const dailyFeedCost = (S.feeds || []).reduce((s, fd) => s + (+fd.dailyTotalKg || 0) * (+fd.costPerKg || 0), 0);
+  const adgs = active.map(a => cm[a.id] && cm[a.id].dailyWeightGain).filter(x => x > 0);
+  const avgAdg = adgs.length ? adgs.reduce((s, x) => s + x, 0) / adgs.length : 0;
+  const heads = costs.totalActiveHeadCount || 0;
+  if (dailyFeedCost > 0 && heads > 0) {
+    const costPerKgGain = avgAdg > 0 ? dailyFeedCost / (heads * avgAdg / 1000) : 0;
+    const bad = costPerKgGain > 0 && price > 0 && costPerKgGain > price * 0.85;
+    out.push({
+      p: bad ? "yuksek" : "orta", icon: "🌾", impact: bad ? (costPerKgGain - price * 0.7) * heads * (avgAdg / 1000) * 30 : dailyFeedCost * 30 * 0.08,
+      t: "Yem verimliliği",
+      body: `Günlük yem gideri <b>${F(dailyFeedCost)}</b> (baş başı ${F2(dailyFeedCost / heads)}). ${avgAdg ? `Ortalama canlı artış <b>${Math.round(avgAdg)} g/gün</b>, 1 kg canlı artışın yem maliyeti <b>${F2(costPerKgGain)}</b>.` : "Tartı verisi az; artış hızını görmek için hayvanları 2-3 haftada bir tartın."}`,
+      acts: [
+        bad ? "1 kg artışın yem maliyeti satış fiyatına çok yakın: rasyonu gözden geçirin, kaba yem oranını ve protein kaynağını optimize edin." : "Rasyonu %5-10 ucuzlatacak muadil yemleri (arpa, kepek, küspe) fiyatlayın; aylık tasarruf tahmini yukarıda.",
+        "Yemi kooperatif veya toplu alımla fabrikadan çekmek genelde %5-10 avantaj sağlar.",
+        "Sürüyü ağırlığa göre gruplayıp ağır grubu hızlı bitirin; hafif gruba daha ucuz rasyon verin."
+      ]
+    });
+  }
+
+  // 4) Düşük performanslı hayvanlar
+  const weighed = active.filter(a => cm[a.id] && cm[a.id].dailyWeightGain > 0);
+  if (weighed.length >= 8) {
+    const sorted = weighed.slice().sort((a, b) => cm[a.id].dailyWeightGain - cm[b.id].dailyWeightGain);
+    const cut = Math.max(1, Math.round(sorted.length * 0.15));
+    const low = sorted.slice(0, cut).filter(a => cm[a.id].dailyWeightGain < avgAdg * 0.7);
+    if (low.length) {
+      const dailyWaste = low.reduce((s, a) => s + (cm[a.id].dailyCostPerHead || 0), 0);
+      out.push({
+        p: "orta", icon: "📉", impact: dailyWaste * 60,
+        t: `${low.length} hayvan ortalamanın çok altında büyüyor`,
+        body: `Bu hayvanlar sürü ortalamasının %70'inden az kilo alıyor ama aynı yemi yiyor: <b>${low.slice(0, 12).map(a => E(a.k)).join(", ")}</b>${low.length > 12 ? "…" : ""}. 60 günlük tahmini bakım gideri <b>${F(dailyWaste * 60)}</b>.`,
+        acts: ["Önce parazit ve diş/ayak kontrolü yaptırın; sorun yoksa kasaplığa ayırın.", "Yerlerine iyi büyüyen soydan ya da daha genç kuzu almayı değerlendirin."]
+      });
+    }
+  }
+
+  // 5) Atıl nakit
+  const idle = f.accounts.filter(a => a.type === "vadesiz" || a.type === "nakit").reduce((s, a) => s + Math.max(0, +a.balance || 0), 0);
+  const need30 = nw.upcoming.reduce((s, u) => s + u.a, 0);
+  const free = idle - need30 - dailyFeedCost * 30;
+  if (free > 20000) {
+    const net = free * monthlyDep * 0.85; // yaklaşık stopaj sonrası
+    out.push({
+      p: "firsat", icon: "💰", impact: net,
+      t: "Vadesiz hesapta bekleyen para eriyor",
+      body: `30 günlük ödeme ve yem ihtiyacından sonra yaklaşık <b>${F(free)}</b> atıl nakit görünüyor. Aylık enflasyon (~%${(monthlyInfl * 100).toFixed(1)}) bu paradan ayda <b>${F(free * monthlyInfl)}</b> alım gücü götürür. Kısa vadeli mevduat veya para piyasası fonunda (yıllık ~%${st.depositRate}) aylık net getiri tahmini <b>${F(net)}</b>.`,
+      acts: ["Paranın bir kısmını 32 günlük vadeliye veya günlük çekilebilir para piyasası fonuna alın.", "Alternatif: yem fiyat artışından önce 2-3 aylık yem stoklamak (depolama uygunsa).", "Getiri oranlarını Ayarlar kutusundan kendi bankanızın oranıyla güncelleyin."]
+    });
+  }
+
+  // 6) Pahalı borç
+  const cardDebt = nw.cards + nw.kmhDebt;
+  if (cardDebt > 0) {
+    out.push({
+      p: "yuksek", icon: "💳", impact: cardDebt * (+st.cardRate || 0) / 100,
+      t: "Kredi kartı / KMH borcu en pahalı finansman",
+      body: `Kart ve KMH'de <b>${F(cardDebt)}</b> borç var. Asgari ödemede aylık ~%${st.cardRate} akdi faizle ayda yaklaşık <b>${F(cardDebt * st.cardRate / 100)}</b> faiz oluşur.`,
+      acts: ["Önce kart ve KMH borcunu kapatın; atıl nakit veya hedef kilodaki hayvan satışıyla.", "Yem ve ilaç alımı için kart yerine tarımsal kredi kartlarını (vadesiz dönemli) veya kooperatif vadesini kullanın.", "Çiftçi kayıtlıysanız düşük faizli tarımsal kredi seçeneklerini bankanıza sorun."]
+    });
+  }
+  (S.bankLoans || []).filter(l => (+l.balance || 0) > 0 && +l.rate > (+st.depositRate || 0)).forEach(l => {
+    out.push({
+      p: "orta", icon: "🏦", impact: (+l.balance) * ((+l.rate - st.depositRate) / 100) / 12,
+      t: `${l.bank || ""} ${l.name || "kredi"}: faiz mevduattan yüksek`,
+      body: `Kalan anapara ${F(l.balance)}, faiz %${E(l.rate)}. Elde atıl nakit varsa erken kapamak mevduata koymaktan daha kârlı olabilir (aylık fark ~${F((+l.balance) * ((+l.rate - st.depositRate) / 100) / 12)}).`,
+      acts: ["Bankadan erken kapama tutarını ve masrafını isteyin.", "Kısmi ara ödemeyle vadeyi kısaltmayı karşılaştırın."]
+    });
+  });
+
+  // 7) Tahsilat
+  const overdue = S.e.filter(x => kind(x.c) === "gelir" && x.payMode === "vadeli" && !x.isSettled && getEntryRemaining(x) > 0);
+  if (overdue.length) {
+    const amt = overdue.reduce((s, x) => s + getEntryRemaining(x), 0);
+    const late = overdue.filter(x => x.dueDate && x.dueDate < td);
+    out.push({
+      p: late.length ? "yuksek" : "orta", icon: "📒", impact: amt * monthlyInfl,
+      t: `${F(amt)} alacak tahsil edilmeyi bekliyor`,
+      body: `${overdue.length} veresiye satış açık${late.length ? `, <b>${late.length}</b> tanesinin vadesi geçmiş` : ""}. Enflasyon nedeniyle bu alacak ayda yaklaşık <b>${F(amt * monthlyInfl)}</b> değer kaybediyor. En büyükler: ${overdue.sort((a, b) => getEntryRemaining(b) - getEntryRemaining(a)).slice(0, 3).map(x => `${E(x.cariName || "-")} (${F(getEntryRemaining(x))})`).join(", ")}.`,
+      acts: ["Bu hafta en büyük üç alacaklıyı arayın; WhatsApp'tan bakiye özeti gönderin.", "Bundan sonra vadeli satışta kapora veya çek/senet alın; vade farkını fiyata ekleyin."]
+    });
+  }
+
+  // 7b) Ödenmemiş vadeli alımlar
+  const unpaid = S.e.filter(x => kind(x.c) === "gider" && x.payMode === "vadeli" && !x.isSettled && getEntryRemaining(x) > 0);
+  if (unpaid.length) {
+    const amt = unpaid.reduce((s, x) => s + getEntryRemaining(x), 0);
+    out.push({
+      p: amt > nw.cash ? "yuksek" : "orta", icon: "🧾", impact: amt * monthlyInfl,
+      t: `${F(amt)} vadeli borç kayıtlı`,
+      body: `${unpaid.length} vadeli alım "ödenmedi" görünüyor (en büyük: ${unpaid.sort((a, b) => getEntryRemaining(b) - getEntryRemaining(a)).slice(0, 3).map(x => `${E(x.cariName || x.c)} ${F(getEntryRemaining(x))}`).join(", ")}). Ödediklerinizi Kasa ekranından "ödendi" olarak kapatmazsanız net varlık ve brifler olduğundan kötü görünür.`,
+      acts: ["Ödenmiş olanları Kasa & Veresiye ekranında kapatın.", "Gerçekten açık olanlar için tüccarla vade/indirim pazarlığı yapın: peşin ödemede %3-5 iskonto, yüksek enflasyonda vadeyi uzatmak sizin lehinize."]
+    });
+  }
+
+  // 8) Yem stoğu
+  (S.feeds || []).filter(fd => +fd.dailyTotalKg > 0).forEach(fd => {
+    const left = (+fd.stockKg || 0) / (+fd.dailyTotalKg);
+    if (left < 21) out.push({
+      p: left < 7 ? "yuksek" : "orta", icon: "📦", impact: (+fd.dailyTotalKg) * (+fd.costPerKg || 0) * 30 * monthlyInfl,
+      t: `${fd.name}: ${Math.floor(left)} günlük stok kaldı`,
+      body: `Günlük ${N(fd.dailyTotalKg)} kg tüketimle stok ${Math.floor(left)} gün yetiyor.`,
+      acts: ["Fiyat artmadan siparişi verin; toplu alımda indirim isteyin.", "Nakit sıkışıksa yemciyle vadeli alımı cari hesaba işleyin."]
+    });
+  });
+
+  // 9) Destekler ve ek gelir kalemleri
+  const yr = td.slice(0, 4);
+  const hasSupport = S.e.some(x => x.c && /destek|hibe/i.test(x.c) && (x.d || "").startsWith(yr));
+  out.push({
+    p: hasSupport ? "orta" : "firsat", icon: "🏛️", impact: hasSupport ? 0 : heads * 150,
+    t: "Devlet destekleri ve hibeler",
+    body: `Bu yıl kasada destek/hibe geliri ${hasSupport ? "kayıtlı." : "<b>görünmüyor</b>."} Küçükbaş için kuzu/oğlak destekleri, yetiştirici birliği üzerinden ödemeler ve Tarım ve Orman Bakanlığı / TKDK kırsal kalkınma hibeleri her yıl açılıyor.`,
+    acts: ["İl/ilçe tarım müdürlüğünde işletme ve hayvan kayıtlarınızın (TÜRKVET) güncel olduğunu kontrol edin.", "Koyun-keçi yetiştiricileri birliğine üyeyseniz bu yılın kuzu destek başvuru tarihlerini sorun.", "Ağıl, yem makinesi veya süt ekipmanı yatırımı planlıyorsanız TKDK ve bakanlık hibe çağrılarını takip edin."]
+  });
+  const extra = [];
+  if (!S.e.some(x => x.c === "Ağıl gübresi satışı")) extra.push("Ağıl gübresi: bahçe, sera ve fide üreticilerine çuvallı veya kamyonla satılabilir.");
+  if (!(S.woolLogs || []).some(w => +w.total > 0)) extra.push("Yapağı: kırkım sonrası yünü tüccara toplu satın; fiyatı birlikten sorun.");
+  if (active.some(a => a.s === "D")) extra.push("Damızlık dişi toklular: kasaplıktan daha yüksek fiyatla yeni başlayan yetiştiricilere satılabilir.");
+  extra.push("Doğrudan tüketiciye parça/karkas satışı (kasap anlaşmasıyla): aracı payını size bırakır.");
+  out.push({ p: "firsat", icon: "➕", impact: heads * 100, t: "Ek gelir fırsatları", body: "Verilerinize göre değerlendirmediğiniz gelir kalemleri:", acts: extra });
+
+  // 10) Sezon takvimi
+  const upcomingSeason = V4_SEASONS.filter(s => s.d > td).slice(0, 2);
+  if (upcomingSeason.length) out.push({
+    p: "orta", icon: "📅", impact: 0, t: "Yaklaşan talep dönemleri",
+    body: upcomingSeason.map(s => `<b>${E(s.t)}</b>: ${E(s.d)} (${daysBetween(td, s.d)} gün) · ${E(s.note)}`).join("<br>"),
+    acts: ["Satış planınızı bu tarihlere göre geriye doğru kurun: hedef kilo, tartı takvimi, alıcı listesi."]
+  });
+
+  const rank = { yuksek: 0, firsat: 1, orta: 2 };
+  return out.sort((a, b) => (rank[a.p] - rank[b.p]) || (Math.abs(b.impact) - Math.abs(a.impact)));
+}
+
+/* ----------------------------- YAPAY ZEKA (Claude) ------------------------- */
+const V4_AI_KEY = "koyun-ai";
+function v4AiCfg() {
+  try { return Object.assign({ key: "", model: "claude-opus-5-5", web: true }, JSON.parse(localStorage.getItem(V4_AI_KEY) || "{}")); }
+  catch (e) { return { key: "", model: "claude-opus-5-5", web: true }; }
+}
+function v4AiSaveCfg() {
+  const cfg = { key: V("v4aiKey").trim(), model: V("v4aiModel"), web: $("v4aiWeb").checked };
+  try { localStorage.setItem(V4_AI_KEY, JSON.stringify(cfg)); } catch (e) {}
+  setStatus(cfg.key ? "Yapay zeka anahtarı bu cihaza kaydedildi." : "Yapay zeka anahtarı silindi.");
+  renderApp();
+}
+function v4AiHistory() { try { return JSON.parse(localStorage.getItem("koyun-ai-briefs") || "[]"); } catch (e) { return []; } }
+
+function v4FarmSummary() {
+  const nw = v4NetWorth();
+  const c = nw.costs;
+  const f = ensureFin();
+  const active = S.a.filter(a => a.st === "sürüde");
+  const byCat = {};
+  active.forEach(a => { const k = `${a.cat || "Koyun"} ${a.s === "E" ? "erkek" : "dişi"}`; byCat[k] = (byCat[k] || 0) + (+a.n || 1); });
+  const months = {};
+  S.e.forEach(x => { const m = (x.d || "").slice(0, 7); if (!m) return; const k = kind(x.c); months[m] = months[m] || { gelir: 0, gider: 0 }; if (k === "gelir" || k === "gider") months[m][k] += +x.a || 0; });
+  const expByCat = {};
+  S.e.filter(x => kind(x.c) === "gider").forEach(x => { expByCat[x.c] = (expByCat[x.c] || 0) + (+x.a || 0); });
+  const adgs = active.map(a => c.costMap[a.id] && c.costMap[a.id].dailyWeightGain).filter(x => x > 0);
+  return {
+    tarih: today(), isletme: S.farmName, tur: "Küçükbaş besi / koyunculuk",
+    suru: { aktif_bas: c.totalActiveHeadCount, kategori: byCat, ort_canli_kg: Math.round(c.avgLiveWeight), ort_gunluk_artis_g: adgs.length ? Math.round(adgs.reduce((s, x) => s + x, 0) / adgs.length) : null, tartili_bas: adgs.length, ort_bas_maliyet_tl: Math.round(c.avgTotalCost), canli_kg_maliyet_tl: Math.round(c.avgCostPerKg), kayitli_canli_kg_satis_fiyati_tl: S.fp, suru_piyasa_degeri_tl: Math.round(c.flockEstimatedValue) },
+    yem: (S.feeds || []).map(x => ({ ad: x.name, stok_kg: x.stockKg, gunluk_kg: x.dailyTotalKg, kg_fiyat_tl: x.costPerKg, kaba_yem: !!x.isRoughage })),
+    aylik_gelir_gider: Object.keys(months).sort().slice(-12).map(m => ({ ay: m, ...months[m] })),
+    gider_dagilimi: expByCat,
+    finans: { net_varlik: Math.round(nw.net), nakit_ve_banka: Math.round(nw.cash), alacaklar: Math.round(nw.recv), banka_kredisi: Math.round(nw.loans + nw.ledgerLoan), kart_ve_kmh: Math.round(nw.cards + nw.kmhDebt), veresiye_borc: Math.round(nw.payables), diger_borc: Math.round(nw.otherDebt), diger_varlik: Math.round(nw.other), onumuzdeki_30_gun_odemeler: Math.round(nw.upcoming.reduce((s, u) => s + u.a, 0)) },
+    kullanici_varsayimlari: { yillik_enflasyon: f.settings.inflation, yillik_mevduat: f.settings.depositRate, aylik_kart_faizi: f.settings.cardRate, kurbanlik_kg_primi: f.settings.qurbanPremium },
+    kural_tabanli_bulgular: v4BuildBriefs().slice(0, 8).map(b => ({ baslik: b.t, oncelik: b.p, tahmini_etki_tl: Math.round(b.impact) }))
+  };
+}
+
+async function v4RunAI(question) {
+  const cfg = v4AiCfg();
+  const box = $("v4aiOut");
+  if (!cfg.key) { alert("Önce Anthropic API anahtarınızı girin."); return; }
+  const q = (question || "").trim();
+  box.innerHTML = `<div class="v4-note">⏳ Yapay zeka verilerinizi inceliyor${cfg.web ? " ve güncel piyasa bilgisini arıyor" : ""}. Bu 30-90 saniye sürebilir…</div>`;
+  const system = `Sen Türkiye'de küçükbaş besicilik ve tarım işletmesi finansı konusunda deneyimli, dürüst ve pratik bir danışmansın. Bugünün tarihi ${today()}. Kullanıcı ${S.farmName} işletmesinin sahibi. Görevin: verilen işletme verilerine ve Türkiye'nin güncel ekonomik koşullarına (enflasyon, faiz, yem ve canlı hayvan fiyatları, Kurban/Ramazan talep dönemleri, devlet destekleri) dayanarak, daha kolay ve hızlı para kazanmasını veya kaybını önlemesini sağlayacak somut bir brif yazmak.
+Kurallar:
+- Türkçe yaz, sade ve kısa cümleler kullan. Markdown başlıkları ve maddeler kullan.
+- En fazla 7 öneri ver; her birinde: ne yapmalı, neden (verilerden sayı göster), tahmini TL etkisi, ilk adım (bu hafta).
+- Tahminlerini varsayım olarak işaretle. Bilmediğin güncel rakamı uydurma; web araması yaptıysan kaynağı kısaca belirt.
+- Yasal olmayan, vergi kaçırma veya riskli spekülatif yatırım (kripto, kaldıraç) önerme.
+- Sonda "Bu hafta yapılacaklar" diye 3 maddelik kısa liste ver.`;
+  const user = `İşletme verileri (JSON):\n${JSON.stringify(v4FarmSummary())}\n\n${q ? "Kullanıcının sorusu: " + q : "Bana bugünün kazanç brifini hazırla."}`;
+  const body = { model: cfg.model || "claude-opus-5-5", max_tokens: 16000, system, output_config: { effort: "medium" }, messages: [{ role: "user", content: user }] };
+  if (cfg.web) body.tools = [{ type: "web_search_20260318", name: "web_search", max_uses: 5, user_location: { type: "approximate", country: "TR" } }];
+  try {
+    let text = "", guard = 0, data;
+    while (guard++ < 4) {
+      const r = await fetch("https://api.anthropic.com/v1/messages", {
+        method: "POST",
+        headers: { "content-type": "application/json", "x-api-key": cfg.key, "anthropic-version": "2026-10-21", "anthropic-dangerous-direct-browser-access": "true" },
+        body: JSON.stringify(body)
+      });
+      data = await r.json().catch(() => ({}));
+      if (!r.ok) throw new Error((data.error && data.error.message) || ("HTTP " + r.status));
+      if (data.stop_reason === "refusal") throw new Error("Model bu isteği yanıtlamadı. Soruyu farklı ifade edin.");
+      text += (data.content || []).filter(b => b.type === "text").map(b => b.text).join("");
+      if (data.stop_reason === "pause_turn") { body.messages = [...body.messages, { role: "assistant", content: data.content }]; continue; }
+      break;
+    }
+    if (!text.trim()) throw new Error("Boş yanıt döndü.");
+    const hist = v4AiHistory();
+    hist.unshift({ d: new Date().toLocaleString("tr-TR"), q: q || "Günlük brif", text });
+    try { localStorage.setItem("koyun-ai-briefs", JSON.stringify(hist.slice(0, 15))); } catch (e) {}
+    box.innerHTML = `<div class="v4-ai-out">${v4md(text)}</div>`;
+  } catch (err) {
+    box.innerHTML = `<div class="v4-note" style="border-color:var(--r)">❌ Yapay zeka çağrısı başarısız: ${E(err.message)}<br>Anahtarın doğru olduğunu, hesabınızda kredi bulunduğunu ve internet bağlantınızı kontrol edin. Kural tabanlı brifler aşağıda çalışmaya devam ediyor.</div>`;
+  }
+}
+
+function v4md(src) {
+  const lines = String(src).split("\n");
+  let html = "", inList = false;
+  const inline = s => E(s).replace(/\*\*(.+?)\*\*/g, "<b>$1</b>").replace(/\*(.+?)\*/g, "<i>$1</i>").replace(/\[([^\]]+)\]\((https?:[^)\s]+)\)/g, '<a href="$2" target="_blank" rel="noopener">$1</a>');
+  lines.forEach(l => {
+    const t = l.trim();
+    if (/^[-*•]\s+/.test(t) || /^\d+[.)]\s+/.test(t)) {
+      if (!inList) { html += "<ul>"; inList = true; }
+      html += `<li>${inline(t.replace(/^([-*•]|\d+[.)])\s+/, ""))}</li>`;
+      return;
+    }
+    if (inList) { html += "</ul>"; inList = false; }
+    if (/^#{1,6}\s/.test(t)) html += `<h3>${inline(t.replace(/^#+\s*/, ""))}</h3>`;
+    else if (t) html += `<p>${inline(t)}</p>`;
+  });
+  if (inList) html += "</ul>";
+  return html;
+}
+
+/* ------------------------- EKRAN: KAZANÇ BRİFLERİ -------------------------- */
+function viewBriefs() {
+  const f = ensureFin();
+  const st = f.settings;
+  const cfg = v4AiCfg();
+  const briefs = v4BuildBriefs();
+  const hist = v4AiHistory();
+  const total = briefs.filter(b => b.impact > 0).reduce((s, b) => s + b.impact, 0);
+  return `
+  <div class="v4-hero" style="background:linear-gradient(135deg,#312e81,#6d28d9 55%,#0e7490)">
+    <div style="font-size:12px;font-weight:700;opacity:.85;letter-spacing:.5px">KAZANÇ BRİFİ · ${E(new Date().toLocaleDateString("tr-TR", { day: "numeric", month: "long", year: "numeric" }))}</div>
+    <div class="big" style="font-size:24px">${briefs.length} öneri · tahmini fırsat ${F(total)}</div>
+    <div class="row"><span>Verileriniz, Türkiye'nin 2026-27 takvimi ve sizin girdiğiniz faiz/enflasyon varsayımlarıyla hesaplanır.</span></div>
+  </div>
+
+  <div class="card">
+    <div class="card-title"><span>🤖 Yapay zeka brifi</span><span class="badge ${cfg.key ? "badge-g" : "badge-mut"}">${cfg.key ? "Bağlı" : "Anahtar yok"}</span></div>
+    ${cfg.key ? `
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <button class="btn btn-primary" onclick="v4RunAI()">✨ Bugünün brifini hazırla</button>
+        <input id="v4aiQ" style="flex:1;min-width:200px" placeholder="Ya da sorun: Kurbana kadar kaç kuzu daha almalıyım?" onkeydown="if(event.key==='Enter')v4RunAI(this.value)">
+        <button class="btn btn-secondary" onclick="v4RunAI(V('v4aiQ'))">Sor</button>
+      </div>` : `<div class="v4-note">Yapay zeka brifleri için kendi Anthropic (Claude) API anahtarınızı aşağıdaki ayarlardan girin. Anahtar olmadan da aşağıdaki kural tabanlı brifler her açılışta verilerinizden üretilir.</div>`}
+    <div id="v4aiOut" style="margin-top:12px">${hist[0] ? `<div class="m" style="font-size:11.5px;color:var(--mut);margin-bottom:6px">Son brif: ${E(hist[0].d)} · ${E(hist[0].q)}</div><div class="v4-ai-out">${v4md(hist[0].text)}</div>` : ""}</div>
+    ${hist.length > 1 ? `<details style="margin-top:10px"><summary style="cursor:pointer;font-size:12.5px;font-weight:700">Önceki brifler (${hist.length - 1})</summary>${hist.slice(1).map(h => `<div style="border-top:1px solid var(--ln);padding:8px 0"><div style="font-size:11.5px;color:var(--mut)">${E(h.d)} · ${E(h.q)}</div><div class="v4-ai-out">${v4md(h.text)}</div></div>`).join("")}</details>` : ""}
+  </div>
+
+  <div class="card">
+    <div class="card-title"><span>📋 Verilerinizden çıkan brifler</span><span class="badge badge-mut">Anahtar gerekmez</span></div>
+    ${briefs.map(b => `<div class="v4-brief p-${b.p}">
+      <h4>${b.icon} ${E(b.t)} ${b.impact ? `<span class="badge ${b.p === "yuksek" ? "badge-r" : b.p === "firsat" ? "badge-g" : "badge-amber"}">${b.p === "yuksek" ? "Risk" : "Etki"} ≈ ${F(Math.abs(b.impact))}</span>` : ""}</h4>
+      <p>${b.body}</p>
+      ${b.acts && b.acts.length ? `<ul>${b.acts.map(a => `<li>${E(a)}</li>`).join("")}</ul>` : ""}
+    </div>`).join("")}
+  </div>
+
+  <div class="v4-2col">
+    <div class="card" style="margin:0">
+      <div class="card-title"><span>⚙️ Piyasa varsayımları</span><span class="badge badge-mut">${st.updated ? "Güncelleme " + E(st.updated) : "Varsayılan"}</span></div>
+      <div class="form-row">
+        ${inp("v4sInf", "Yıllık enflasyon (%)", "number", st.inflation, 'inputmode="decimal"')}
+        ${inp("v4sDep", "Yıllık mevduat / fon getirisi (%)", "number", st.depositRate, 'inputmode="decimal"')}
+      </div>
+      <div class="form-row">
+        ${inp("v4sCard", "Aylık kart faizi (%)", "number", st.cardRate, 'inputmode="decimal"')}
+        ${inp("v4sQp", "Kurbanlık kg primi (%)", "number", st.qurbanPremium, 'inputmode="decimal"')}
+        ${inp("v4sFp", "Canlı kg satış fiyatı (TL)", "number", S.fp, 'inputmode="decimal"')}
+      </div>
+      <button class="btn btn-primary btn-sm" style="margin-top:8px" onclick="v4SaveAssumptions()">Kaydet ve yeniden hesapla</button>
+      <div class="v4-note" style="margin-top:8px">Bu oranları ayda bir bankanızın ve TÜİK/TCMB'nin açıkladığı güncel değerlerle güncelleyin. Brifler bu sayılarla hesaplanır.</div>
+    </div>
+    <div class="card" style="margin:0">
+      <div class="card-title"><span>🔑 Yapay zeka bağlantısı</span></div>
+      <div>${inp("v4aiKey", "Anthropic API anahtarı", "password", cfg.key, 'placeholder="sk-ant-..." autocomplete="off"')}</div>
+      <div class="form-row">${sel("v4aiModel", "Model", optList([["claude-opus-5-5", "Claude Opus 5.5 (en iyi analiz)"], ["claude-sonnet-5-5", "Claude Sonnet 5.5 (daha ucuz)"], ["claude-haiku-5-5", "Claude Haiku 5.5 (en ucuz)"]], cfg.model))}</div>
+      <label style="display:flex;gap:6px;align-items:center;margin-top:8px;font-weight:normal"><input type="checkbox" id="v4aiWeb" ${cfg.web ? "checked" : ""}> Güncel piyasa fiyatları için web'de arama yapsın</label>
+      <button class="btn btn-primary btn-sm" style="margin-top:8px" onclick="v4AiSaveCfg()">Kaydet</button>
+      <div class="v4-note" style="margin-top:8px">Anahtarı console.anthropic.com adresinden alabilirsiniz; kullanım ücreti sizin hesabınızdan düşer. Anahtar <b>yalnızca bu cihazın tarayıcısında</b> saklanır; yedeğe, buluta ve WhatsApp paylaşımına girmez. Yapay zekaya hayvan sayıları, maliyetler ve özet finans rakamları gönderilir; telefon, IBAN ve kişi iletişim bilgisi gönderilmez. Ortak kullanılan bir bilgisayarda anahtar kaydetmeyin.</div>
+    </div>
+  </div>`;
+}
+
+function v4SaveAssumptions() {
+  const st = ensureFin().settings;
+  mutate(() => {
+    st.inflation = +V("v4sInf") || 0;
+    st.depositRate = +V("v4sDep") || 0;
+    st.cardRate = +V("v4sCard") || 0;
+    st.qurbanPremium = +V("v4sQp") || 0;
+    const fp = +V("v4sFp");
+    if (fp > 0) S.fp = fp;
+    st.updated = today();
+  });
+  setStatus("Varsayımlar güncellendi, brifler yeniden hesaplandı.");
+}
+
+/* ---------------------------- EKRAN: RAPOR & ANALİZ ------------------------- */
+let V4_REPORT_YEAR = new Date().getFullYear();
+function viewAnalytics() {
+  const yr = V4_REPORT_YEAR;
+  const years = [...new Set(S.e.map(x => +(x.d || "").slice(0, 4)).filter(Boolean).concat([new Date().getFullYear()]))].sort();
+  const monthsTR = ["Oca", "Şub", "Mar", "Nis", "May", "Haz", "Tem", "Ağu", "Eyl", "Eki", "Kas", "Ara"];
+  const rows = monthsTR.map((m, i) => ({ label: m, gelir: 0, gider: 0 }));
+  const expCat = {};
+  S.e.forEach(x => {
+    if (!(x.d || "").startsWith(yr + "-")) return;
+    const k = kind(x.c), mi = +(x.d.slice(5, 7)) - 1;
+    if (k === "gelir") rows[mi].gelir += +x.a || 0;
+    if (k === "gider") { rows[mi].gider += +x.a || 0; expCat[x.c] = (expCat[x.c] || 0) + (+x.a || 0); }
+  });
+  const g = rows.reduce((s, r) => s + r.gelir, 0), r = rows.reduce((s, x) => s + x.gider, 0);
+  let cum = 0;
+  const cumPts = rows.map(x => ({ x: x.label, y: (cum += x.gelir - x.gider) }));
+  const c = computeCosts();
+  const active = S.a.filter(a => a.st === "sürüde");
+  const sold = S.a.filter(a => a.st === "satıldı" && (a.sd || "").startsWith(yr + "-"));
+  const dead = S.a.filter(a => /öldü|ölüm|kayıp/i.test(a.st || "") && ((a.sd || "").startsWith(yr + "-") || !a.sd));
+  const mort = (active.length + sold.length + dead.length) ? dead.length / (active.length + sold.length + dead.length) * 100 : 0;
+  const adgs = active.map(a => c.costMap[a.id] && c.costMap[a.id].dailyWeightGain).filter(x => x > 0);
+  const avgAdg = adgs.length ? adgs.reduce((s, x) => s + x, 0) / adgs.length : 0;
+  const dailyFeedCost = (S.feeds || []).reduce((s, fd) => s + (+fd.dailyTotalKg || 0) * (+fd.costPerKg || 0), 0);
+  const expSorted = Object.entries(expCat).sort((a, b) => b[1] - a[1]);
+  const expMax = expSorted.length ? expSorted[0][1] : 1;
+  const comp = {};
+  active.forEach(a => { const k = a.cat || "Koyun"; comp[k] = (comp[k] || 0) + (+a.n || 1); });
+  const compMax = Math.max(1, ...Object.values(comp));
+  const groupRows = (S.groups || []).map(gr => ({ gr, s: c.groupStats[gr.id] || { count: 0, totalCost: 0, totalWeight: 0, weightCount: 0 } })).filter(x => x.s.count);
+
+  return `
+  <div class="card">
+    <div class="card-title"><span>📈 Rapor & analiz</span>
+      <div style="display:flex;gap:6px;align-items:center">
+        <select onchange="V4_REPORT_YEAR=+this.value;renderApp()" style="padding:5px 8px">${years.map(y => `<option ${y === yr ? "selected" : ""}>${y}</option>`).join("")}</select>
+        <button class="btn btn-secondary btn-sm no-print" onclick="window.print()">🖨️ Yazdır / PDF</button>
+      </div>
+    </div>
+    <div class="v4-kpis">
+      <div class="v4-kpi"><div class="l">${yr} gelir</div><div class="v tx-green">${F(g)}</div></div>
+      <div class="v4-kpi"><div class="l">${yr} gider</div><div class="v tx-red">${F(r)}</div></div>
+      <div class="v4-kpi"><div class="l">Net sonuç</div><div class="v ${g - r >= 0 ? "tx-green" : "tx-red"}">${F(g - r)}</div><div class="s">Sürü değer artışı hariç</div></div>
+      <div class="v4-kpi"><div class="l">Sürü değeri</div><div class="v">${F(c.flockEstimatedValue)}</div><div class="s">Potansiyel kâr ${F(c.flockPotentialProfit)}</div></div>
+      <div class="v4-kpi"><div class="l">Baş başı maliyet</div><div class="v">${F(c.avgTotalCost)}</div><div class="s">Kg maliyeti ${F2(c.avgCostPerKg)}</div></div>
+      <div class="v4-kpi"><div class="l">Ort. canlı artış</div><div class="v">${avgAdg ? Math.round(avgAdg) + " g" : "-"}</div><div class="s">${adgs.length} tartılı hayvan</div></div>
+      <div class="v4-kpi"><div class="l">Günlük yem gideri</div><div class="v">${F(dailyFeedCost)}</div><div class="s">Baş başı ${F2(c.totalActiveHeadCount ? dailyFeedCost / c.totalActiveHeadCount : 0)}</div></div>
+      <div class="v4-kpi"><div class="l">Kayıp oranı</div><div class="v ${mort > 3 ? "tx-red" : ""}">%${mort.toFixed(1)}</div><div class="s">${dead.length} kayıp · ${sold.length} satış</div></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title"><span>Aylık gelir ve gider (${yr})</span></div>
+    ${v4BarChart(rows, [{ k: "gelir", n: "Gelir", c: "#10b981" }, { k: "gider", n: "Gider", c: "#ef4444" }], { label: "Aylık gelir gider" })}
+  </div>
+
+  <div class="card">
+    <div class="card-title"><span>Kümülatif nakit sonucu (${yr})</span></div>
+    ${v4LineChart(cumPts, { label: "Kümülatif sonuç", color: "#6d28d9", h: 180 })}
+  </div>
+
+  <div class="v4-2col">
+    <div class="card" style="margin:0">
+      <div class="card-title"><span>Gider dağılımı</span><b class="tx-red">${F(r)}</b></div>
+      ${expSorted.length ? expSorted.slice(0, 10).map(([k, v]) => `<div style="margin:8px 0"><div style="display:flex;justify-content:space-between;font-size:12.5px"><span>${E(k)}</span><b>${F(v)} · %${(v / r * 100) < 1 ? (v / r * 100).toFixed(1) : (v / r * 100).toFixed(0)}</b></div><div class="v4-bar"><span style="width:${(v / expMax * 100).toFixed(1)}%;background:#ef4444"></span></div></div>`).join("") : `<div class="v4-note">Bu yıl gider kaydı yok.</div>`}
+    </div>
+    <div class="card" style="margin:0">
+      <div class="card-title"><span>Sürü kompozisyonu</span><b>${N(c.totalActiveHeadCount)} baş</b></div>
+      ${Object.keys(comp).length ? Object.entries(comp).sort((a, b) => b[1] - a[1]).map(([k, v]) => `<div style="margin:8px 0"><div style="display:flex;justify-content:space-between;font-size:12.5px"><span>${E(k)}</span><b>${N(v)}</b></div><div class="v4-bar"><span style="width:${(v / compMax * 100).toFixed(1)}%;background:#3b82f6"></span></div></div>`).join("") : `<div class="v4-note">Sürüde hayvan yok.</div>`}
+    </div>
+  </div>
+
+  ${groupRows.length ? `<div class="card"><div class="card-title"><span>Grup karnesi</span></div><div class="table-wrap"><table class="v4-table">
+    <tr><th>Grup</th><th class="r">Baş</th><th class="r">Ort. kg</th><th class="r">Toplam maliyet</th><th class="r">Baş başı</th><th class="r">Tahmini değer</th></tr>
+    ${groupRows.map(({ gr, s }) => { const avgKg = s.weightCount ? s.totalWeight / s.weightCount : 0; const val = avgKg * S.fp * s.count; return `<tr><td><b>${E(gr.name)}</b></td><td class="r">${N(s.count)}</td><td class="r">${avgKg ? avgKg.toFixed(1) : "-"}</td><td class="r">${F(s.totalCost)}</td><td class="r">${F(s.totalCost / s.count)}</td><td class="r ${val - s.totalCost >= 0 ? "tx-green" : "tx-red"}">${val ? F(val) : "-"}</td></tr>`; }).join("")}
+  </table></div></div>` : ""}
+
+  <div class="card no-print">
+    <div class="card-title"><span>📤 Dışa aktar & yedekle</span></div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap">
+      <button class="btn btn-secondary" onclick="exportExcelCSV()">📊 Kasa hareketleri (Excel CSV)</button>
+      <button class="btn btn-secondary" onclick="v4ExportFlockCSV()">🐑 Sürü listesi (Excel CSV)</button>
+      <button class="btn btn-secondary" onclick="v4ExportNetWorthCSV()">🏦 Net varlık dökümü (CSV)</button>
+      <button class="btn btn-primary" onclick="v4Backup()">💾 Tam yedek (.json)</button>
+    </div>
+    <div class="v4-note" style="margin-top:8px">Son tam yedek: <b>${E(localStorage.getItem("koyun-last-backup") || "hiç alınmadı")}</b>. Veriler bu cihazın tarayıcısında durur; haftada bir yedek alıp Google Drive'a veya e-postanıza koyun. Geri yüklemek için Ayarlar ekranındaki "Yedek dosyası geri yükle"yi kullanın.</div>
+  </div>`;
+}
+
+function v4csv(rows) { return "﻿" + rows.map(r => r.map(v => '"' + String(v ?? "").replace(/"/g, '""') + '"').join(";")).join("\r\n"); }
+function v4ExportFlockCSV() {
+  const c = computeCosts();
+  const rows = [["Küpe", "Cinsiyet", "Kategori", "Irk", "Durum", "Giriş tarihi", "Alış fiyatı", "Son kg", "Günlük artış (g)", "Toplam maliyet", "Tahmini değer", "Gruplar"]];
+  S.a.forEach(a => {
+    const m = c.costMap[a.id] || {};
+    rows.push([a.k, a.s === "E" ? "Erkek" : "Dişi", a.cat, a.breed, a.st, a.bd || a.b, a.bp, m.latestWeight || "", Math.round(m.dailyWeightGain || 0), Math.round(m.totalCost || 0), Math.round(m.marketVal || 0), (a.grp || []).map(id => (S.groups.find(g => g.id === id) || {}).name).filter(Boolean).join(", ")]);
+  });
+  downloadFile(`suru-listesi-${today()}.csv`, v4csv(rows), "text/csv;charset=utf-8;");
+}
+function v4ExportNetWorthCSV() {
+  const nw = v4NetWorth();
+  const rows = [["Kalem", "Tutar (TL)"], ["Banka ve nakit", nw.cash], ["Sürü değeri", nw.flock], ["Yem stoğu", nw.feed], ["Alacaklar", nw.recv], ["Diğer varlıklar", nw.other], ["TOPLAM VARLIK", nw.assets], ["Banka kredileri", nw.loans + nw.ledgerLoan], ["Kart borcu", nw.cards], ["KMH", nw.kmhDebt], ["Veresiye borç", nw.payables], ["Diğer borç", nw.otherDebt], ["TOPLAM BORÇ", nw.debts], ["NET VARLIK", nw.net]].map(r => [r[0], typeof r[1] === "number" ? Math.round(r[1]) : r[1]]);
+  ensureFin().accounts.forEach(a => rows.push([`Hesap: ${a.bank} ${a.name || ""}`, Math.round(+a.balance || 0)]));
+  downloadFile(`net-varlik-${today()}.csv`, v4csv(rows), "text/csv;charset=utf-8;");
+}
+function v4Backup() {
+  exportJSONBackup();
+  try { localStorage.setItem("koyun-last-backup", new Date().toLocaleString("tr-TR")); } catch (e) {}
+  setTimeout(renderApp, 300);
+}
+
+/* ------------------------------ GENEL ARAMA ------------------------------- */
+function v4OpenSearch() {
+  $("modalContent").innerHTML = `
+    <div class="modal-header"><div class="modal-title">🔍 Ara</div><button class="close-modal" onclick="closeModal()">✕</button></div>
+    <input id="v4q" style="width:100%;font-size:16px;padding:12px" placeholder="Küpe no, cari adı, açıklama…" oninput="v4DoSearch(this.value)" autocomplete="off">
+    <div class="v4-search-res" id="v4qRes"><div class="v4-note">Yazmaya başlayın.</div></div>`;
+  openModal();
+  setTimeout(() => $("v4q") && $("v4q").focus(), 50);
+}
+function v4DoSearch(q) {
+  q = String(q || "").toLocaleLowerCase("tr-TR").trim();
+  const box = $("v4qRes");
+  if (!q) { box.innerHTML = `<div class="v4-note">Yazmaya başlayın.</div>`; return; }
+  const has = s => String(s || "").toLocaleLowerCase("tr-TR").includes(q);
+  const an = S.a.filter(a => has(a.k) || has(a.no) || has(a.breed)).slice(0, 20);
+  const ca = (S.cariler || []).filter(c => has(c.name) || has(c.type)).slice(0, 10);
+  const en = S.e.filter(x => has(x.ds) || has(x.t) || has(x.c) || has(x.cariName)).sort((a, b) => (b.d || "").localeCompare(a.d || "")).slice(0, 20);
+  box.innerHTML = (an.length ? `<b style="font-size:12px;color:var(--mut)">HAYVANLAR</b>` + an.map(a => `<div class="v4-row" onclick="closeModal();openAnimalDetailHubModal(${a.id})"><div><div class="n">🐑 ${E(a.k)}</div><div class="m">${E(a.cat || "")} · ${E(a.st)}</div></div><span>›</span></div>`).join("") : "")
+    + (ca.length ? `<b style="font-size:12px;color:var(--mut)">CARİLER</b>` + ca.map(c => `<div class="v4-row" onclick="closeModal();switchTab(12)"><div><div class="n">👤 ${E(c.name)}</div><div class="m">${E(c.type || "")}</div></div><span>›</span></div>`).join("") : "")
+    + (en.length ? `<b style="font-size:12px;color:var(--mut)">KASA HAREKETLERİ</b>` + en.map(x => `<div class="v4-row" onclick="closeModal();ESEARCH=${JSON.stringify(q).replace(/"/g, "&quot;")};switchTab(4)"><div><div class="n">${E(x.ds || x.t || x.c)}</div><div class="m">${E(x.d)} · ${E(x.c)}</div></div><b class="${kc(kind(x.c))}">${F(x.a)}</b></div>`).join("") : "")
+    || `<div class="v4-note">Sonuç yok.</div>`;
+}
+
+/* ------------------------------ GÜVENLİK KİLİDİ ---------------------------- */
+async function v4hash(s) {
+  try {
+    const b = await crypto.subtle.digest("SHA-256", new TextEncoder().encode("koyun:" + s));
+    return Array.from(new Uint8Array(b)).map(x => x.toString(16).padStart(2, "0")).join("");
+  } catch (e) {
+    let h = 5381; for (const ch of "koyun:" + s) h = ((h << 5) + h + ch.charCodeAt(0)) >>> 0; return "d" + h;
+  }
+}
+function v4LockIfNeeded() {
+  let h = "";
+  try { h = localStorage.getItem("koyun-pin") || ""; } catch (e) {}
+  if (!h || document.getElementById("v4Lock")) return;
+  const el = document.createElement("div");
+  el.className = "v4-lock"; el.id = "v4Lock";
+  el.innerHTML = `<div class="box"><div style="font-size:40px">🔒</div><b style="font-size:17px">${E(S.farmName || "Çiftlik")}</b><div style="font-size:12.5px;color:var(--mut)">Devam etmek için PIN girin</div>
+    <input id="v4Pin" type="password" inputmode="numeric" maxlength="8" autocomplete="off" onkeydown="if(event.key==='Enter')v4Unlock()">
+    <button class="btn btn-primary" style="width:100%" onclick="v4Unlock()">Aç</button>
+    <div id="v4PinErr" style="color:var(--r);font-size:12px;margin-top:8px"></div>
+    <a href="javascript:void(0)" style="font-size:11.5px;display:block;margin-top:10px" onclick="v4ForgotPin()">PIN'i unuttum</a></div>`;
+  document.body.appendChild(el);
+  setTimeout(() => $("v4Pin") && $("v4Pin").focus(), 50);
+}
+async function v4Unlock() {
+  const h = await v4hash(V("v4Pin"));
+  if (h === localStorage.getItem("koyun-pin")) { $("v4Lock").remove(); }
+  else { $("v4PinErr").textContent = "PIN hatalı."; $("v4Pin").value = ""; }
+}
+function v4ForgotPin() {
+  if (prompt('PIN kilidi kaldırılacak; verileriniz silinmez. Onaylamak için SIFIRLA yazın.') === "SIFIRLA") {
+    localStorage.removeItem("koyun-pin");
+    $("v4Lock").remove();
+  }
+}
+async function v4SetPin() {
+  const a = prompt("Yeni PIN (4-8 rakam). Kaldırmak için boş bırakın:");
+  if (a === null) return;
+  if (!a) { localStorage.removeItem("koyun-pin"); setStatus("PIN kilidi kapatıldı."); renderApp(); return; }
+  if (!/^\d{4,8}$/.test(a)) return alert("PIN 4-8 rakam olmalı.");
+  if (prompt("PIN'i tekrar girin:") !== a) return alert("PIN'ler eşleşmedi.");
+  localStorage.setItem("koyun-pin", await v4hash(a));
+  setStatus("PIN kilidi açıldı. Uygulama her açılışta PIN soracak.");
+  renderApp();
+}
+document.addEventListener("visibilitychange", () => {
+  if (document.visibilityState === "hidden") window.__v4HiddenAt = Date.now();
+  else if (window.__v4HiddenAt && Date.now() - window.__v4HiddenAt > 5 * 60 * 1000) v4LockIfNeeded();
+});
+
+/* -------------------------- GENEL BAKIŞ ÜST ŞERİDİ -------------------------- */
+const __v4OrigDashboard = viewDashboard;
+viewDashboard = function () {
+  let teaser = "";
+  try {
+    const nw = v4NetWorth();
+    const top = v4BuildBriefs()[0];
+    teaser = `<div class="v4-teaser">
+      <div style="cursor:pointer" onclick="switchTab(16)"><div style="font-size:11px;font-weight:800;color:var(--mut)">NET VARLIK</div><div style="font-size:20px;font-weight:900">${F(nw.net)}</div><div style="font-size:11.5px;color:var(--tx-sec)">Varlık ${F(nw.assets)} · Borç ${F(nw.debts)}</div></div>
+      ${top ? `<div style="flex:1;min-width:220px;cursor:pointer" onclick="switchTab(17)"><div style="font-size:11px;font-weight:800;color:var(--mut)">GÜNÜN BRİFİ</div><div style="font-weight:700">${top.icon} ${E(top.t)}</div><div style="font-size:11.5px;color:var(--primary-tx)">Tüm brifler →</div></div>` : ""}
+    </div>`;
+  } catch (e) { console.warn(e); }
+  return teaser + __v4OrigDashboard();
+};
+
+/* ---------------------- AYARLAR: PADOK LİSTESİ & GÜVENLİK ------------------- */
+const __v4OrigSettings = viewSettings;
+viewSettings = function () {
+  let pinOn = false;
+  try { pinOn = !!localStorage.getItem("koyun-pin"); } catch (e) {}
+  const pads = Array.isArray(S.paddocks) ? S.paddocks : [];
+  return `
+  <div class="card">
+    <div class="card-title"><span>🔒 Güvenlik</span><span class="badge ${pinOn ? "badge-g" : "badge-mut"}">${pinOn ? "PIN açık" : "PIN kapalı"}</span></div>
+    <div style="font-size:12.5px;color:var(--tx-sec);margin-bottom:8px">Telefonunuzu başkası kullandığında finans bilgileriniz görünmesin diye açılışta ve 5 dakikadan uzun arka planda kalınca PIN sorulur. Bu bir ekran kilididir; verileri şifrelemez.</div>
+    <button class="btn btn-primary btn-sm" onclick="v4SetPin()">${pinOn ? "PIN'i değiştir / kapat" : "PIN kilidi kur"}</button>
+  </div>
+  <div class="card">
+    <div class="card-title"><span>📍 Padoklar / bölmeler</span><button class="btn btn-primary btn-sm" onclick="openNewPaddockModal()">＋ Padok ekle</button></div>
+    ${pads.length ? pads.map(p => { const cnt = S.a.filter(a => a.st === "sürüde" && String(a.pad || "").toLowerCase() === String(p.name || "").toLowerCase()).length; return `<div class="v4-row"><div><div class="n">${E(p.name || "Padok")}</div><div class="m">${E(p.type || "")}${p.capacity ? " · kapasite " + E(p.capacity) : ""} · ${cnt} hayvan</div></div><button class="btn btn-secondary btn-sm" onclick="openPaddockDetailModal(${JSON.stringify(p.id).replace(/"/g, "&quot;")})">Düzenle</button></div>`; }).join("") : `<div class="v4-note">Henüz padok yok.</div>`}
+  </div>` + __v4OrigSettings();
+};
 
 </script>
 </body>
